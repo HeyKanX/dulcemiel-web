@@ -10,7 +10,7 @@
   align-items: center;
   min-height: 78vh;
   padding: 3rem clamp(1rem, 5vw, 5rem) 2rem;
-  background: linear-gradient(135deg, #fff5d8 0%, #ffffff 55%, #edf7e9 100%);
+  background: #fff5d8;
 }
 
 .hero-copy h1 {
@@ -93,9 +93,7 @@
   height: 100%;
   min-height: inherit;
   place-items: center;
-  background:
-    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.34), transparent 26%),
-    linear-gradient(135deg, #f4c23d, #ce8b12 58%, #1f6b4d);
+  background: #1f6b4d;
   color: #fff9e7;
   font-size: 2rem;
   font-weight: 900;
@@ -198,6 +196,10 @@
   display: grid;
   grid-template-columns: minmax(220px, 1fr) 210px;
   gap: 0.75rem;
+}
+
+.filters .form-select {
+  background-image: none;
 }
 
 .product-grid {

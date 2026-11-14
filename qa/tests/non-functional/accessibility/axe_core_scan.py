@@ -214,6 +214,23 @@ def main():
         "pages": records,
     }
     (output_dir / "axe-results.json").write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
+    summary = {
+        "timestamp": run["timestamp"],
+        "axe_version": run["axe_version"],
+        "routes_scanned": len(records),
+        "routes_with_violations": sum(bool(r.get("axe", {}).get("violations")) for r in records),
+        "violations": sum(len(r.get("axe", {}).get("violations", [])) for r in records),
+        "routes_with_incomplete": sum(bool(r.get("axe", {}).get("incomplete")) for r in records),
+        "navigation_errors": sum(bool(r.get("error")) for r in records),
+        "routes": [
+            {"route": r["route"],
+             "violations": len(r.get("axe", {}).get("violations", [])),
+             "incomplete": len(r.get("axe", {}).get("incomplete", [])),
+             "error": r.get("error")}
+            for r in records
+        ],
+    }
+    (output_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     with (output_dir / "violations.csv").open("w", newline="", encoding="utf-8-sig") as stream:
         writer = csv.writer(stream)
         writer.writerow(["ruta", "regla", "impacto", "ayuda", "elementos", "selectores", "wcag"])

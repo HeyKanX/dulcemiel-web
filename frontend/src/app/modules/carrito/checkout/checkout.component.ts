@@ -19,26 +19,26 @@ import { PedidosService } from '../../../peticiones/pedidos.service';
         <div class="alert alert-success" *ngIf="success">{{ success }}</div>
 
         <form [formGroup]="form" class="delivery-form">
-          <label class="form-label">Persona de contacto</label>
-          <input class="form-control mb-2" formControlName="contacto_nombre" autocomplete="name">
+          <label class="form-label" for="checkout-nombre">Persona de contacto</label>
+          <input id="checkout-nombre" class="form-control mb-2" formControlName="contacto_nombre" autocomplete="name">
 
-          <label class="form-label">Celular o telefono</label>
-          <input class="form-control mb-2" formControlName="contacto_telefono" autocomplete="tel">
+          <label class="form-label" for="checkout-telefono">Celular o telefono</label>
+          <input id="checkout-telefono" class="form-control mb-2" formControlName="contacto_telefono" autocomplete="tel">
 
-          <label class="form-label">Email de contacto</label>
-          <input class="form-control mb-2" type="email" formControlName="contacto_email" autocomplete="email">
+          <label class="form-label" for="checkout-email">Email de contacto</label>
+          <input id="checkout-email" class="form-control mb-2" type="email" formControlName="contacto_email" autocomplete="email">
 
-          <label class="form-label">Direccion de entrega</label>
-          <input class="form-control mb-2" formControlName="direccion_entrega" autocomplete="street-address">
+          <label class="form-label" for="checkout-direccion">Direccion de entrega</label>
+          <input id="checkout-direccion" class="form-control mb-2" formControlName="direccion_entrega" autocomplete="street-address">
 
-          <label class="form-label">Distrito o ciudad</label>
-          <input class="form-control mb-2" formControlName="distrito">
+          <label class="form-label" for="checkout-distrito">Distrito o ciudad</label>
+          <input id="checkout-distrito" class="form-control mb-2" formControlName="distrito">
 
-          <label class="form-label">Referencia</label>
-          <textarea class="form-control mb-2" rows="2" formControlName="referencia"></textarea>
+          <label class="form-label" for="checkout-referencia">Referencia</label>
+          <textarea id="checkout-referencia" class="form-control mb-2" rows="2" formControlName="referencia"></textarea>
 
-          <label class="form-label">Notas para el pedido</label>
-          <textarea class="form-control mb-3" rows="2" formControlName="notas"></textarea>
+          <label class="form-label" for="checkout-notas">Notas para el pedido</label>
+          <textarea id="checkout-notas" class="form-control mb-3" rows="2" formControlName="notas"></textarea>
         </form>
 
         <ul class="list-group mb-3" *ngIf="items.length > 0">

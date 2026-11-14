@@ -69,8 +69,8 @@ import { SitioService } from '../../../peticiones/sitio.service';
         <h2>Productos de la colmena</h2>
       </div>
       <div class="filters">
-        <input class="form-control" placeholder="Buscar producto" [(ngModel)]="busqueda">
-        <select class="form-select" [(ngModel)]="categoria">
+        <input class="form-control" aria-label="Buscar producto" placeholder="Buscar producto" [(ngModel)]="busqueda">
+        <select class="form-select" aria-label="Categoría de productos" [(ngModel)]="categoria">
           <option value="">Todas las categorias</option>
           <option *ngFor="let item of categorias" [value]="item">{{ item }}</option>
         </select>
