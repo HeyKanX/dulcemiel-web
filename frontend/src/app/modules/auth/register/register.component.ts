@@ -17,31 +17,35 @@ function passwordMatch(control: AbstractControl): ValidationErrors | null {
         <h1>Crear cuenta</h1>
         <p>Registrate para guardar tu carrito y hacer pedidos.</p>
 
-        <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+        <div class="alert alert-danger" role="alert" *ngIf="error">{{ error }}</div>
         <div class="alert alert-success" *ngIf="success">{{ success }}</div>
 
         <form [formGroup]="form" (ngSubmit)="submit()">
           <div class="mb-3">
             <label class="form-label" for="registro-nombre">Nombre</label>
-            <input id="registro-nombre" class="form-control" formControlName="nombre" autocomplete="name">
+            <input id="registro-nombre" class="form-control" formControlName="nombre" autocomplete="name" aria-describedby="registro-nombre-ayuda" [attr.aria-invalid]="form.controls.nombre.invalid && form.controls.nombre.touched">
+            <small id="registro-nombre-ayuda" class="visually-hidden">{{ form.controls.nombre.invalid && form.controls.nombre.touched ? 'Ingresa un nombre de al menos dos caracteres.' : 'Nombre obligatorio.' }}</small>
           </div>
 
           <div class="mb-3">
             <label class="form-label" for="registro-email">Email</label>
-            <input id="registro-email" class="form-control" type="email" formControlName="email" autocomplete="email">
+            <input id="registro-email" class="form-control" type="email" formControlName="email" autocomplete="email" aria-describedby="registro-email-ayuda" [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched">
+            <small id="registro-email-ayuda" class="visually-hidden">{{ form.controls.email.invalid && form.controls.email.touched ? 'Ingresa un email valido.' : 'Email obligatorio.' }}</small>
           </div>
 
           <div class="mb-3">
             <label class="form-label" for="registro-password">Contrasena</label>
-            <input id="registro-password" class="form-control" type="password" formControlName="password" autocomplete="new-password">
+            <input id="registro-password" class="form-control" type="password" formControlName="password" autocomplete="new-password" aria-describedby="registro-password-ayuda" [attr.aria-invalid]="form.controls.password.invalid && form.controls.password.touched">
+            <small id="registro-password-ayuda" class="visually-hidden">{{ form.controls.password.invalid && form.controls.password.touched ? 'Ingresa una contrasena de al menos seis caracteres.' : 'Contrasena obligatoria.' }}</small>
           </div>
 
           <div class="mb-3">
             <label class="form-label" for="registro-password-confirm">Confirmar contrasena</label>
-            <input id="registro-password-confirm" class="form-control" type="password" formControlName="passwordConfirm" autocomplete="new-password">
-            <small class="text-danger" *ngIf="form.touched && form.hasError('passwordMismatch')">
+            <input id="registro-password-confirm" class="form-control" type="password" formControlName="passwordConfirm" autocomplete="new-password" aria-describedby="registro-password-confirm-ayuda" [attr.aria-invalid]="form.controls.passwordConfirm.touched && (form.controls.passwordConfirm.invalid || form.hasError('passwordMismatch'))">
+            <small id="registro-password-confirm-ayuda" class="text-danger" *ngIf="form.touched && form.hasError('passwordMismatch'); else passwordConfirmHelp">
               Las contrasenas no coinciden.
             </small>
+            <ng-template #passwordConfirmHelp><small id="registro-password-confirm-ayuda" class="visually-hidden">{{ form.controls.passwordConfirm.invalid && form.controls.passwordConfirm.touched ? 'Confirma la contrasena.' : 'Repite la contrasena.' }}</small></ng-template>
           </div>
 
           <button class="btn btn-primary w-100" type="submit" [disabled]="form.invalid || loading">

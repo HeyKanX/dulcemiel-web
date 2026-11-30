@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import uuid
 import xml.etree.ElementTree as ET
@@ -13,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-from playwright.sync_api import Page, sync_playwright
+from playwright.sync_api import Locator, Page, expect, sync_playwright
 
 
 QA_ROOT = Path(__file__).resolve().parents[3]
@@ -38,8 +39,8 @@ class CaseContext:
 
 def sql_command(query: str) -> str:
     """Run SQL only against the active Jenkins QA stack or the named local QA container."""
-    state_path = QA_ROOT / ".local" / "jenkins-run.json"
-    compose_env = QA_ROOT / ".local" / "compose.env"
+    state_path = Path(os.getenv("QA_RUN_STATE_FILE", str(QA_ROOT / ".local" / "jenkins-run.json")))
+    compose_env = Path(os.getenv("QA_COMPOSE_ENV_FILE", str(QA_ROOT / ".local" / "compose.env")))
     local_connection = QA_ROOT / ".local" / "connection.json"
     if state_path.is_file() and compose_env.is_file():
         state = json.loads(state_path.read_text(encoding="utf-8"))
@@ -137,6 +138,8 @@ def cleanup_synthetic_accounts() -> None:
         "USE DulceMielBD; SET XACT_ABORT ON; BEGIN TRAN; "
         "DECLARE @ids TABLE(id INT); "
         f"INSERT INTO @ids SELECT id FROM dbo.usuarios WHERE email IN ({emails}); "
+        "DELETE FROM dbo.detalles_pedido WHERE pedido_id IN (SELECT id FROM dbo.pedidos WHERE usuario_id IN (SELECT id FROM @ids)); "
+        "DELETE FROM dbo.pedidos WHERE usuario_id IN (SELECT id FROM @ids); "
         "DELETE FROM dbo.carrito WHERE usuario_id IN (SELECT id FROM @ids); "
         "DELETE FROM dbo.usuarios WHERE id IN (SELECT id FROM @ids); COMMIT;"
     )
@@ -300,7 +303,149 @@ def case_tc_acc_013(ctx: CaseContext) -> None:
     ctx.detail = f"Viewport CSS 683px equivalente al reflujo 200%; sin overflow y {count} tarjetas con botones visibles."
 
 
+def focus_via_tab(page: Page, target: Locator, limit: int = 90) -> None:
+    """Reach a visible control by sequential Tab, without programmatically focusing it."""
+    if target.evaluate("el => el === document.activeElement"):
+        return
+    for _ in range(limit):
+        page.keyboard.press("Tab")
+        if target.evaluate("el => el === document.activeElement"):
+            assert target.is_visible(), "El control enfocado no es visible."
+            return
+    raise AssertionError("El control no fue alcanzable mediante Tab.")
+
+
+def case_tc_acc_001(ctx: CaseContext) -> None:
+    page = ctx.page
+    page.goto(f"{WEB}/auth/register", wait_until="domcontentloaded")
+    page.get_by_role("heading", name="Crear cuenta").wait_for()
+    values = [
+        ("nombre", "Cuenta teclado QA"), ("email", ctx.email),
+        ("password", ctx.password), ("passwordConfirm", ctx.password),
+    ]
+    for name, value in values:
+        focus_via_tab(page, page.locator(f'input[formcontrolname="{name}"]'))
+        page.keyboard.type(value)
+    button = page.get_by_role("button", name="Registrarme")
+    focus_via_tab(page, button)
+    assert button.is_enabled(), "No fue posible activar el envío después de completar los campos con teclado."
+    page.keyboard.press("Enter")
+    page.get_by_text("Cuenta creada. Ahora puedes iniciar sesion.").wait_for()
+    SYNTHETIC_EMAILS.append(ctx.email)
+    ctx.detail = "Tab alcanzó cuatro campos y el botón; se registró la cuenta con teclado y Enter."
+
+
+def case_tc_acc_002(ctx: CaseContext) -> None:
+    page = ctx.page
+    page.goto(f"{WEB}/auth/register", wait_until="domcontentloaded")
+    page.get_by_role("heading", name="Crear cuenta").wait_for()
+    for name in ("nombre", "email", "password", "passwordConfirm"):
+        field = page.locator(f'input[formcontrolname="{name}"]')
+        focus_via_tab(page, field)
+        page.keyboard.press("Tab")
+    fields = page.locator("form input").evaluate_all(
+        "els => els.map(e => {const id=e.getAttribute('aria-describedby'); const d=id&&document.getElementById(id); "
+        "return {name:e.getAttribute('formcontrolname'), labels:e.labels?.length||0, invalid:e.getAttribute('aria-invalid'), "
+        "description:d?.textContent?.trim()||''};})"
+    )
+    assert len(fields) == 4 and all(f["labels"] == 1 and f["invalid"] == "true" and f["description"] for f in fields), (
+        f"Campos sin etiqueta, estado inválido o error asociado: {fields}"
+    )
+    page.locator('input[formcontrolname="password"]').fill("clave123")
+    page.locator('input[formcontrolname="passwordConfirm"]').fill("otra123")
+    mismatch = page.locator('input[formcontrolname="passwordConfirm"]').evaluate(
+        "e => ({invalid:e.getAttribute('aria-invalid'), message:document.getElementById(e.getAttribute('aria-describedby'))?.textContent?.trim()})"
+    )
+    assert mismatch["invalid"] == "true" and "no coinciden" in mismatch["message"], mismatch
+    ctx.detail = "Cuatro campos con label, aria-invalid y error asociado; discrepancia de contraseñas anunciable."
+
+
+def case_tc_acc_006(ctx: CaseContext) -> None:
+    register(ctx)
+    login(ctx)
+    open_products(ctx.page)
+    focus_via_tab(ctx.page, product_card(ctx.page).get_by_role("link", name="Ver"))
+    ctx.page.keyboard.press("Enter")
+    ctx.page.get_by_role("heading", name="Miel QA").wait_for()
+    quantity = ctx.page.get_by_role("spinbutton", name="Cantidad")
+    focus_via_tab(ctx.page, quantity)
+    ctx.page.keyboard.press("ControlOrMeta+A")
+    ctx.page.keyboard.type("2")
+    focus_via_tab(ctx.page, ctx.page.get_by_role("button", name="Agregar al carrito"))
+    ctx.page.keyboard.press("Enter")
+    ctx.page.get_by_text("Producto agregado al carrito.").wait_for()
+    ctx.detail = "Tab/Enter abrió el detalle; Cantidad recibió 2 y Agregar respondió al teclado."
+
+
+def case_tc_acc_007(ctx: CaseContext) -> None:
+    register(ctx)
+    login(ctx)
+    open_products(ctx.page)
+    focus_via_tab(ctx.page, product_card(ctx.page).get_by_role("button", name="Agregar"))
+    ctx.page.keyboard.press("Enter")
+    ctx.page.get_by_text("Miel QA agregado al carrito.").wait_for()
+    focus_via_tab(ctx.page, ctx.page.get_by_role("link", name="Carrito"))
+    ctx.page.keyboard.press("Enter")
+    ctx.page.get_by_role("heading", name="Carrito", exact=True).wait_for()
+    quantity = ctx.page.locator(".cart-item input[type=number]")
+    focus_via_tab(ctx.page, quantity)
+    ctx.page.keyboard.press("ControlOrMeta+A")
+    ctx.page.keyboard.type("2")
+    ctx.page.keyboard.press("Tab")
+    ctx.page.wait_for_function("document.querySelector('.summary .total strong')?.textContent?.includes('25.00')")
+    focus_via_tab(ctx.page, ctx.page.get_by_role("button", name="Eliminar"))
+    ctx.page.keyboard.press("Enter")
+    ctx.page.get_by_text("Tu carrito esta vacio").wait_for()
+    ctx.detail = "Agregar, abrir carrito, cambiar cantidad y eliminar se completaron con teclado."
+
+
+def case_tc_acc_010(ctx: CaseContext) -> None:
+    register(ctx)
+    login(ctx)
+    open_products(ctx.page)
+    focus_via_tab(ctx.page, product_card(ctx.page).get_by_role("button", name="Agregar"))
+    ctx.page.keyboard.press("Enter")
+    ctx.page.get_by_text("Miel QA agregado al carrito.").wait_for()
+    focus_via_tab(ctx.page, ctx.page.get_by_role("link", name="Carrito"))
+    ctx.page.keyboard.press("Enter")
+    focus_via_tab(ctx.page, ctx.page.get_by_role("link", name="Proceder al checkout"))
+    ctx.page.keyboard.press("Enter")
+    ctx.page.get_by_role("heading", name="Checkout").wait_for()
+    ctx.page.locator(".list-group-item").wait_for()
+    for name, value in (("contacto_nombre", "Cuenta QA"), ("contacto_telefono", "123456789"),
+                        ("direccion_entrega", "Calle QA 1"), ("distrito", "Centro")):
+        focus_via_tab(ctx.page, ctx.page.locator(f'[formcontrolname="{name}"]'))
+        ctx.page.keyboard.type(value)
+    focus_via_tab(ctx.page, ctx.page.get_by_role("button", name="Confirmar pedido"))
+    ctx.page.keyboard.press("Enter")
+    ctx.page.get_by_text("creado correctamente.", exact=False).wait_for(timeout=20000)
+    ctx.page.wait_for_url(lambda url: "/seguimiento" in url, timeout=20000)
+    ctx.detail = "Compra completa, desde catálogo hasta seguimiento, con Tab, escritura y Enter."
+
+
+def case_tc_acc_015(ctx: CaseContext) -> None:
+    register(ctx)
+    login(ctx)
+    routes = (("Productos", "/productos", "Productos de la colmena"),
+              ("Carrito", "/carrito", "Carrito"),
+              ("Mis Pedidos", "/seguimiento", "Mis pedidos"))
+    for label, path, heading in routes:
+        link = ctx.page.locator("nav").get_by_role("link", name=label)
+        focus_via_tab(ctx.page, link)
+        ctx.page.keyboard.press("Enter")
+        ctx.page.wait_for_url(lambda url, expected=path: expected in url, timeout=20000)
+        ctx.page.get_by_role("heading", name=heading, exact=True).wait_for()
+        expect(link).to_have_class(re.compile(r"\bactive\b"), timeout=5000)
+    ctx.detail = "Productos, Carrito y Mis Pedidos mantienen navegación, foco y estado activo con teclado."
+
+
 CASES = [
+    ("TC-NF-ACC-001", case_tc_acc_001),
+    ("TC-NF-ACC-002", case_tc_acc_002),
+    ("TC-NF-ACC-006", case_tc_acc_006),
+    ("TC-NF-ACC-007", case_tc_acc_007),
+    ("TC-NF-ACC-010", case_tc_acc_010),
+    ("TC-NF-ACC-015", case_tc_acc_015),
     ("TC-F-006", case_tc_f_006),
     ("TC-F-011", case_tc_f_011),
     ("TC-NF-ACC-004", case_tc_acc_004),

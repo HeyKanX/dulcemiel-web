@@ -15,6 +15,9 @@ import org.testcontainers.utility.DockerImageName;
 import org.testcontainers.utility.MountableFile;
 
 import java.nio.file.Path;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -146,5 +149,98 @@ class ApiSqlServerIntegrationTest {
                 .readTree(result.getResponse().getContentAsString()).path("productId").asInt();
         assertEquals("Producto sin imagen", jdbc.queryForObject("SELECT nombre FROM productos WHERE id=?", String.class, productId));
         assertEquals(1, jdbc.queryForObject("SELECT CASE WHEN imagen_data IS NULL THEN 1 ELSE 0 END FROM productos WHERE id=?", Integer.class, productId));
+    }
+
+    @Test void cantidadNegativaNoAlteraCarrito() throws Exception {
+        int userId = user();
+        int productId = product(5);
+        jdbc.update("INSERT INTO carrito(usuario_id,producto_id,cantidad,precio_unitario) VALUES (?,?,?,?)", userId, productId, 2, 10);
+        int cartId = jdbc.queryForObject("SELECT id FROM carrito WHERE usuario_id=?", Integer.class, userId);
+        String token = "Bearer " + jwt.generateToken(userId, "cliente@audit.co", "usuario");
+        mvc.perform(post("/api/carrito/agregar").header("Authorization", token).contentType("application/json")
+                .content("{\"producto_id\":" + productId + ",\"cantidad\":-1}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(put("/api/carrito/actualizar").header("Authorization", token).contentType("application/json")
+                .content("{\"carrito_id\":" + cartId + ",\"cantidad\":-1}"))
+                .andExpect(status().isBadRequest());
+        assertEquals(2, jdbc.queryForObject("SELECT cantidad FROM carrito WHERE id=?", Integer.class, cartId));
+    }
+
+    @Test void cantidadFraccionariaOFueraDeRangoNoAlteraCarrito() throws Exception {
+        int userId = user();
+        int productId = product(5);
+        jdbc.update("INSERT INTO carrito(usuario_id,producto_id,cantidad,precio_unitario) VALUES (?,?,?,?)", userId, productId, 2, 10);
+        int cartId = jdbc.queryForObject("SELECT id FROM carrito WHERE usuario_id=?", Integer.class, userId);
+        String token = "Bearer " + jwt.generateToken(userId, "cliente@audit.co", "usuario");
+        for (String value : new String[]{"1.5", "2147483648"}) {
+            mvc.perform(post("/api/carrito/agregar").header("Authorization", token).contentType("application/json")
+                    .content("{\"producto_id\":" + productId + ",\"cantidad\":" + value + "}"))
+                    .andExpect(status().isBadRequest());
+            mvc.perform(put("/api/carrito/actualizar").header("Authorization", token).contentType("application/json")
+                    .content("{\"carrito_id\":" + cartId + ",\"cantidad\":" + value + "}"))
+                    .andExpect(status().isBadRequest());
+        }
+        assertEquals(2, jdbc.queryForObject("SELECT cantidad FROM carrito WHERE id=?", Integer.class, cartId));
+    }
+
+    @Test void comprasConcurrentesNoSobrevendenProducto() throws Exception {
+        int firstId = user();
+        jdbc.update("INSERT INTO usuarios(nombre,email,password,rol) VALUES (?,?,?,?)", "Otro", "otro@audit.co", "hash", "usuario");
+        int secondId = jdbc.queryForObject("SELECT id FROM usuarios WHERE email=?", Integer.class, "otro@audit.co");
+        int productId = product(1);
+        jdbc.update("INSERT INTO carrito(usuario_id,producto_id,cantidad,precio_unitario) VALUES (?,?,?,?)", firstId, productId, 1, 10);
+        jdbc.update("INSERT INTO carrito(usuario_id,producto_id,cantidad,precio_unitario) VALUES (?,?,?,?)", secondId, productId, 1, 10);
+        String body = "{\"contacto_nombre\":\"Ana\",\"contacto_telefono\":\"123456\",\"direccion_entrega\":\"Calle 1\",\"distrito\":\"Centro\"}";
+        var pool = Executors.newFixedThreadPool(2);
+        var ready = new CountDownLatch(2);
+        var start = new CountDownLatch(1);
+        try {
+            var first = pool.submit(() -> {
+                ready.countDown();
+                start.await();
+                return mvc.perform(post("/api/pedidos").header("Authorization", "Bearer " + jwt.generateToken(firstId, "cliente@audit.co", "usuario"))
+                        .contentType("application/json").content(body)).andReturn().getResponse().getStatus();
+            });
+            var second = pool.submit(() -> {
+                ready.countDown();
+                start.await();
+                return mvc.perform(post("/api/pedidos").header("Authorization", "Bearer " + jwt.generateToken(secondId, "otro@audit.co", "usuario"))
+                        .contentType("application/json").content(body)).andReturn().getResponse().getStatus();
+            });
+            org.junit.jupiter.api.Assertions.assertTrue(ready.await(10, TimeUnit.SECONDS));
+            start.countDown();
+            int firstStatus = first.get(30, TimeUnit.SECONDS);
+            int secondStatus = second.get(30, TimeUnit.SECONDS);
+            assertEquals(1, (firstStatus == 201 ? 1 : 0) + (secondStatus == 201 ? 1 : 0));
+            assertEquals(1, (firstStatus == 400 ? 1 : 0) + (secondStatus == 400 ? 1 : 0));
+            assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM pedidos", Integer.class));
+            assertEquals(1, jdbc.queryForObject("SELECT SUM(cantidad) FROM detalles_pedido", Integer.class));
+            assertEquals(0, jdbc.queryForObject("SELECT stock FROM productos WHERE id=?", Integer.class, productId));
+        } finally {
+            start.countDown();
+            pool.shutdownNow();
+        }
+    }
+
+    @Test void productoRechazaNumerosInvalidosSinPersistir() throws Exception {
+        jdbc.update("INSERT INTO usuarios(nombre,email,password,rol) VALUES (?,?,?,?)", "Admin", "admin@audit.co", "hash", "admin");
+        int adminId = jdbc.queryForObject("SELECT id FROM usuarios WHERE email=?", Integer.class, "admin@audit.co");
+        String token = "Bearer " + jwt.generateToken(adminId, "admin@audit.co", "admin");
+        for (String price : new String[]{"abc", "NaN", "-1", "999999999", "1.234"}) {
+            mvc.perform(multipart("/api/productos").param("nombre", "Inválido").param("precio", price)
+                    .param("stock", "2").header("Authorization", token)).andExpect(status().isBadRequest());
+        }
+        for (String stock : new String[]{"abc", "-1", "1.5", "2147483648"}) {
+            mvc.perform(multipart("/api/productos").param("nombre", "Inválido").param("precio", "9.50")
+                    .param("stock", stock).header("Authorization", token)).andExpect(status().isBadRequest());
+        }
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM productos", Integer.class));
+    }
+
+    @Test void registroRechazaContrasenasDistintasSinPersistir() throws Exception {
+        mvc.perform(post("/api/auth/register").contentType("application/json")
+                .content("{\"nombre\":\"Ana\",\"email\":\"ana@audit.co\",\"password\":\"clave123\",\"passwordConfirm\":\"otra123\"}"))
+                .andExpect(status().isBadRequest());
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM usuarios WHERE email=?", Integer.class, "ana@audit.co"));
     }
 }

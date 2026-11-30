@@ -9,11 +9,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.interceptor.TransactionAspectSupport;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/pedidos")
@@ -51,10 +53,24 @@ public class PedidosController {
             }
         }
 
+        // Reserve stock atomically; a concurrent order may have consumed it after the read above.
+        for (Map<String, Object> item : items) {
+            int quantity = integer(item.get("cantidad"));
+            int changed = jdbc.update("""
+                    UPDATE productos
+                    SET stock = stock - ?, estado = CASE WHEN stock - ? = 0 THEN 'agotado' ELSE estado END
+                    WHERE id = ? AND stock >= ?
+                    """, quantity, quantity, item.get("producto_id"), quantity);
+            if (changed != 1) {
+                TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+                return responses.error(HttpStatus.BAD_REQUEST, "Stock insuficiente para " + item.get("nombre"));
+            }
+        }
+
         BigDecimal total = items.stream()
                 .map(item -> decimal(item.get("cantidad")).multiply(decimal(item.get("precio_unitario"))))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-        String orderNumber = "PED-" + System.currentTimeMillis();
+        String orderNumber = "PED-" + UUID.randomUUID();
         Integer orderId = jdbc.queryForObject("""
                 INSERT INTO pedidos (
                   usuario_id, numero_pedido, total, contacto_nombre, contacto_telefono,
@@ -69,8 +85,6 @@ public class PedidosController {
             BigDecimal subtotal = decimal(item.get("cantidad")).multiply(decimal(item.get("precio_unitario")));
             jdbc.update("INSERT INTO detalles_pedido (pedido_id, producto_id, cantidad, precio_unitario, subtotal) VALUES (?, ?, ?, ?, ?)",
                     orderId, item.get("producto_id"), item.get("cantidad"), item.get("precio_unitario"), subtotal);
-            jdbc.update("UPDATE productos SET stock = stock - ?, estado = CASE WHEN stock - ? <= 0 THEN 'agotado' ELSE estado END WHERE id = ?",
-                    item.get("cantidad"), item.get("cantidad"), item.get("producto_id"));
         }
         jdbc.update("DELETE FROM carrito WHERE usuario_id = ?", user.userId());
         return responses.created("success", true, "message", "Pedido creado exitosamente",

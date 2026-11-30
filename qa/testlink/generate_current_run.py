@@ -28,6 +28,13 @@ BACKEND_CASES = {
     ("ApiSqlServerIntegrationTest", "pedidoCreaDetalleReduceStockYVaciaCarrito"): ("TC-F-013",),
     ("ApiSqlServerIntegrationTest", "pedidoConTelefonoInvalidoNoCambiaDatos"): ("TC-NF-INT-001",),
     ("ApiSqlServerIntegrationTest", "carritoAgregarYRechazarCantidadSuperiorAlStock"): ("TC-F-012",),
+    ("ApiSqlServerIntegrationTest", "carritoRechazaCantidadCeroSinPersistirEnSqlServer"): ("TC-F-010",),
+    ("ApiSqlServerIntegrationTest", "administradorPuedeCrearProductoSinImagenYQuedaPersistido"): ("TC-F-017",),
+    ("ApiSqlServerIntegrationTest", "cantidadNegativaNoAlteraCarrito"): ("TC-F-021",),
+    ("ApiSqlServerIntegrationTest", "cantidadFraccionariaOFueraDeRangoNoAlteraCarrito"): ("TC-F-022",),
+    ("ApiSqlServerIntegrationTest", "comprasConcurrentesNoSobrevendenProducto"): ("TC-F-023",),
+    ("ApiSqlServerIntegrationTest", "productoRechazaNumerosInvalidosSinPersistir"): ("TC-F-024",),
+    ("ApiSqlServerIntegrationTest", "registroRechazaContrasenasDistintasSinPersistir"): ("TC-F-025",),
 }
 
 
