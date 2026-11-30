@@ -15,11 +15,15 @@
 3. Corregir con la cuenta QA y enviar. Verificar que el resultado de autenticación sea perceptible sin usar el mouse.
 4. **Aprobar** solo si los campos y botón se identifican, los errores y el resultado se comunican y no hay bloqueo de foco. Si una parte falla, registrar el paso y lo escuchado.
 
+**Resultado manual recibido:** **Fallido.** El botón, las etiquetas y las letras escritas fueron reconocidos; los estados/mensajes de validación para error y acceso no fueron anunciados por Narrador. Esto reabre `DEF-ACC-004` para el anuncio de errores/resultado hablado, aunque la asociación programática y axe aprobaron en CI. Fecha y versión de Narrador/navegador no informadas; grabación/captura no adjunta.
+
 ## `TC-NF-ACC-011` · seguimiento de pedidos
 
 1. Con la cuenta QA autenticada y un pedido existente, entrar a **Mis pedidos**. Recorrer encabezados y lista con Narrador y teclado. Registrar cómo se anuncian el título, número, estado y enlace al detalle.
 2. Abrir el detalle con Enter. Recorrer todos sus datos y acciones en orden; comprobar que Narrador pronuncia la información del pedido y que se puede continuar o volver.
 3. **Aprobar** solo si la jerarquía, estados, datos y controles son comprensibles y el enlace no bloquea el recorrido. El bloqueo histórico debe revisarse expresamente.
+
+**Resultado manual recibido:** **Fallido.** Con teclado y Narrador solo se pudo recorrer la barra superior con pedidos, usuario, carrito y logo; el contenido de seguimiento/detalle no quedó accesible por el recorrido reportado. Fecha y versión de Narrador/navegador no informadas; grabación/captura no adjunta. Abrir defecto de accesibilidad del recorrido de pedidos y reproducir para localizar si el bloqueo está en foco, navegación o contenido.
 
 ## Acta mínima por cada ID
 

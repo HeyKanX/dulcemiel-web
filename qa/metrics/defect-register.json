@@ -118,7 +118,7 @@
     },
     {
       "defect_id": "DEF-ACC-004",
-      "status": "verified_closed",
+      "status": "confirmed_open",
       "severity": "Alta",
       "title": "Los formularios de registro e inicio de sesión no nombran programáticamente sus campos",
       "case_ids": [
@@ -143,14 +143,16 @@
       "deduplication_key": "DEF-ACC-004",
       "release_association": "Sin versión liberada y periodo posliberación vinculados; no usar para calcular leakage.",
       "version_evidence_reference": "github-actions-build-8-2026-11-13",
-      "fix_status": "ci_verified",
+      "fix_status": "partially_verified_manual_failure",
       "fix_evidence": "qa/docs/fase-2/evidencia-ci-2026-11-30/github-current-run.json, jenkins-current-run.json, github-quality-summary.json y jenkins-quality-summary.json",
       "verified_commit": "6cc0428c703caf7ecd56b8b8630a01f68158a221",
       "verified_runs": [
         "GitHub Actions 46357235399",
         "Jenkins DulceMiel-QA #11"
       ],
-      "latest_evidence_interpretation": "TC-NF-ACC-002: las etiquetas y errores del registro se asocian programaticamente; axe 0 violaciones en registro y acceso. TC-NF-ACC-003 sigue pendiente de lectura hablada con Narrador y no se considera aprobado."
+      "latest_evidence_interpretation": "Retest manual posterior a CI: etiquetas, botón y letras escritas fueron anunciados; Narrador no anunció los estados/mensajes de error ni el resultado de acceso. TC-NF-ACC-003 fallido. DOM/axe no sustituyen la salida hablada.",
+      "manual_retest": "TC-NF-ACC-003 fallido; fecha y versiones Narrador/navegador no informadas; sin grabación adjunta.",
+      "reopened_on": "2026-11-30"
     },
     {
       "defect_id": "DEF-ACC-005",
@@ -414,6 +416,36 @@
         "GitHub Actions 46341351886",
         "Jenkins DulceMiel-QA #9"
       ]
+    },
+    {
+      "defect_id": "DEF-ACC-010",
+      "status": "confirmed_open",
+      "severity": "Alta",
+      "title": "El contenido de seguimiento de pedidos no es alcanzable con teclado y Narrador",
+      "case_ids": [
+        "TC-NF-ACC-011"
+      ],
+      "requirement_ids": [
+        "RNF01",
+        "CA30"
+      ],
+      "detail": "En retest manual, el usuario solo pudo recorrer la barra superior (pedidos, usuario, carrito y logo); no pudo alcanzar el contenido de seguimiento/detalle. Hace falta reproducir con versión de Narrador/navegador registrada para determinar si la causa es orden/gestión de foco, contenido o controles.",
+      "source": "frontend/src/app/modules/seguimiento (diagnóstico de causa raíz pendiente)",
+      "evidence_cases": [
+        "TC-NF-ACC-011"
+      ],
+      "first_observed_run": "manual-narrator-2026-11-30",
+      "module": "accesibilidad / seguimiento de pedidos",
+      "version_detected": "commit local de la pila QA dmqa-phase2; el usuario no informó versión exacta",
+      "recorded_on": "2026-11-30",
+      "first_observed_on": "2026-11-30",
+      "deduplication_key": "DEF-ACC-010",
+      "release_association": "Sin versión liberada y periodo posliberación vinculados; no usar para calcular leakage.",
+      "last_reproduced_run": "manual-narrator-2026-11-30",
+      "evidence_files": [
+        "Observación manual comunicada en la conversación; sin captura/audio adjunto"
+      ],
+      "latest_evidence_interpretation": "Fallido: solo barra superior alcanzable con teclado/Narrador según observación del usuario. Reproducción técnica y causa raíz pendientes."
     }
   ],
   "date_policy": "recorded_on es la fecha del registro estructurado; first_observed_on queda null cuando no consta en la evidencia original. No sustituir una fecha desconocida por la fecha de registro.",
@@ -428,6 +460,6 @@
     "failed_case_ids": [],
     "jenkins_build": 11,
     "jenkins_result": "SUCCESS",
-    "interpretation": "47 IDs automatizados aprobaron en ambos CI sobre el mismo commit. Los siete defectos historicos abiertos se cerraron por retest especifico. Dos casos manuales con Narrador siguen pendientes."
+    "interpretation": "CI mantuvo 47/47 automatizados aprobados; retest manual posterior registró TC-NF-ACC-003 y TC-NF-ACC-011 fallidos. DEF-ACC-004 reabierto y DEF-ACC-010 abierto. Leakage continúa bloqueado sin liberación."
   }
 }
