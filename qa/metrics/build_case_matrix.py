@@ -3,10 +3,23 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 from openpyxl import load_workbook  # read-only extraction; the source workbook is never edited
+
+
+DATA_WITHOUT_SEPARATE_SOURCE_FIELD = {
+    "TC-F-025": "Correo sintético no registrado; contraseña válida y confirmación diferente.",
+    "TC-F-021": "Producto Miel QA con stock 5; carrito con una unidad; cantidad solicitada -2.",
+    "TC-F-022": "Carrito vacío; producto Miel QA con stock 5; cantidades 1.5 y 2147483648.",
+    "TC-F-023": "Dos clientes con un carrito de una unidad cada uno; stock compartido 1.",
+    "TC-F-024": "Catálogo QA inicial; precio NaN y stock 2147483648.",
+    "TC-NF-REN-003": "Catálogo sintético; perfil k6 stress de solo lectura.",
+    "TC-NF-REN-004": "Catálogo sintético; perfil k6 spike de solo lectura.",
+    "TC-NF-REN-005": "Catálogo sintético; perfil k6 soak de 100 usuarios virtuales durante 10 minutos.",
+}
 
 
 def cell(value: object) -> str:
@@ -33,13 +46,17 @@ def main() -> None:
     if len(results) != len(run["results"]):
         raise ValueError("La corrida contiene IDs duplicados")
     manual_ids = {"TC-NF-ACC-003", "TC-NF-ACC-011"}
+    catalog_sha256 = hashlib.sha256(args.catalog.read_bytes()).hexdigest()
+    run_sha256 = hashlib.sha256(args.current_run.read_bytes()).hexdigest()
     catalog_ids = {cell(row[0]) for row in rows[1:]}
     if set(results) - catalog_ids:
         raise ValueError(f"IDs de CI fuera del catálogo: {sorted(set(results) - catalog_ids)}")
     lines = [
         "# Matriz integral de 49 casos de prueba",
         "",
-        f"**Fuente del catálogo:** `{args.catalog.name}`. **Corrida:** {args.run_url}. "
+        f"**Fuente del catálogo:** `{args.catalog.name}` (SHA-256 `{catalog_sha256}`). "
+        f"**Resultados por ID:** `{args.current_run.name}` (SHA-256 `{run_sha256}`). "
+        f"**Corrida:** {args.run_url}. "
         "El resultado obtenido corresponde exclusivamente a esta corrida; los estados del libro fuente son históricos. "
         "La evidencia indicada es un artefacto de la corrida y debe consultarse junto con su commit y entorno QA.",
         "",
@@ -54,7 +71,7 @@ def main() -> None:
             preconditions, data = (part.strip() for part in source.split("Datos:", 1))
         else:
             preconditions = source
-            data = source
+            data = DATA_WITHOUT_SEPARATE_SOURCE_FIELD.get(case_id, "Datos no especificados en catálogo")
         result = results.get(case_id)
         if result:
             status = result.get("status")

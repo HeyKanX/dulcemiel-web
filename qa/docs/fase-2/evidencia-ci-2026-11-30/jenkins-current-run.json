@@ -1,0 +1,336 @@
+{
+  "project": "Dulce Miel",
+  "plan": "Plan de pruebas - Dulce Miel",
+  "build": "jenkins-DulceMiel-QA-11",
+  "results": [
+    {
+      "case_id": "TC-F-001",
+      "status": "p",
+      "tool": "Maven/JUnit; Behave/Selenium; Newman",
+      "detail": "Prueba automatizada aprobada. | Prueba automatizada aprobada. | 1 aserciones aprobadas.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml; qa/artifacts/build-11-477be898/ui-behave/TESTS-autenticacion.xml; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-002",
+      "status": "p",
+      "tool": "Behave/Selenium; Newman",
+      "detail": "Prueba automatizada aprobada. | 1 aserciones aprobadas.",
+      "evidence": "qa/artifacts/build-11-477be898/ui-behave/TESTS-autenticacion.xml; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-003",
+      "status": "p",
+      "tool": "Maven/JUnit; Newman",
+      "detail": "Prueba automatizada aprobada. | 1 aserciones aprobadas.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-004",
+      "status": "p",
+      "tool": "Behave/Selenium",
+      "detail": "Prueba automatizada aprobada.",
+      "evidence": "qa/artifacts/build-11-477be898/ui-behave/TESTS-autenticacion.xml"
+    },
+    {
+      "case_id": "TC-F-005",
+      "status": "p",
+      "tool": "Behave/Selenium; Newman",
+      "detail": "Prueba automatizada aprobada. | 2 aserciones aprobadas.",
+      "evidence": "qa/artifacts/build-11-477be898/ui-behave/TESTS-catalogo.xml; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-006",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Con stock cero el catálogo muestra 0 und. y deshabilita Agregar.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-F-006-stock-cero.png; qa/artifacts/build-11-477be898/pending-playwright/TC-F-006.png"
+    },
+    {
+      "case_id": "TC-F-007",
+      "status": "p",
+      "tool": "Behave/Selenium",
+      "detail": "Prueba automatizada aprobada.",
+      "evidence": "qa/artifacts/build-11-477be898/ui-behave/TESTS-catalogo.xml"
+    },
+    {
+      "case_id": "TC-F-008",
+      "status": "p",
+      "tool": "Behave/Selenium; Newman",
+      "detail": "Prueba automatizada aprobada. | 1 aserciones aprobadas.",
+      "evidence": "qa/artifacts/build-11-477be898/ui-behave/TESTS-catalogo.xml; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-009",
+      "status": "p",
+      "tool": "Behave/Selenium; Newman",
+      "detail": "Prueba automatizada aprobada. | 1 aserciones aprobadas.",
+      "evidence": "qa/artifacts/build-11-477be898/ui-behave/TESTS-carrito_pedidos.xml; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-010",
+      "status": "p",
+      "tool": "Maven/JUnit; Maven/JUnit; Newman",
+      "detail": "Prueba automatizada aprobada. | Prueba automatizada aprobada. | 1 aserciones aprobadas.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml; backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.CarritoControllerAuditTest.xml; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-011",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Se modificó cantidad 1→2→3, se verificaron S/ 25.00 y S/ 37.50, y el producto se quitó del carrito.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-F-011-carrito-editado.png; qa/artifacts/build-11-477be898/pending-playwright/TC-F-011.png"
+    },
+    {
+      "case_id": "TC-F-012",
+      "status": "p",
+      "tool": "Maven/JUnit; Maven/JUnit; Maven/JUnit; Maven/JUnit; Newman; Newman",
+      "detail": "Prueba automatizada aprobada. | Prueba automatizada aprobada. | Prueba automatizada aprobada. | Prueba automatizada aprobada. | 1 aserciones aprobadas. | 1 aserciones aprobadas.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.CarritoCa11TddTest.xml; backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml; backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.CarritoControllerAuditTest.xml; backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.CarritoControllerAuditTest.xml; qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-013",
+      "status": "p",
+      "tool": "Maven/JUnit; Newman; Newman; Newman; Newman",
+      "detail": "Prueba automatizada aprobada. | 1 aserciones aprobadas. | 1 aserciones aprobadas. | 1 aserciones aprobadas. | 1 aserciones aprobadas.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml; qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-014",
+      "status": "p",
+      "tool": "Behave/Selenium; Newman; Newman; Newman",
+      "detail": "Prueba automatizada aprobada. | 1 aserciones aprobadas. | 1 aserciones aprobadas. | 1 aserciones aprobadas.",
+      "evidence": "qa/artifacts/build-11-477be898/ui-behave/TESTS-carrito_pedidos.xml; qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-015",
+      "status": "p",
+      "tool": "Newman; Newman",
+      "detail": "1 aserciones aprobadas. | 1 aserciones aprobadas.",
+      "evidence": "qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-016",
+      "status": "p",
+      "tool": "Newman",
+      "detail": "1 aserciones aprobadas.",
+      "evidence": "qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-017",
+      "status": "p",
+      "tool": "Maven/JUnit; Newman; Newman; Newman; Newman",
+      "detail": "Prueba automatizada aprobada. | 1 aserciones aprobadas. | 1 aserciones aprobadas. | 1 aserciones aprobadas. | 1 aserciones aprobadas.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml; qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-018",
+      "status": "p",
+      "tool": "Behave/Selenium",
+      "detail": "Prueba automatizada aprobada.",
+      "evidence": "qa/artifacts/build-11-477be898/ui-behave/TESTS-carrito_pedidos.xml"
+    },
+    {
+      "case_id": "TC-F-019",
+      "status": "p",
+      "tool": "Newman; Newman",
+      "detail": "1 aserciones aprobadas. | 1 aserciones aprobadas.",
+      "evidence": "qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-020",
+      "status": "p",
+      "tool": "Newman; Newman; Newman",
+      "detail": "1 aserciones aprobadas. | 1 aserciones aprobadas. | 1 aserciones aprobadas.",
+      "evidence": "qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json"
+    },
+    {
+      "case_id": "TC-F-021",
+      "status": "p",
+      "tool": "Maven/JUnit",
+      "detail": "Prueba automatizada aprobada.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml"
+    },
+    {
+      "case_id": "TC-F-022",
+      "status": "p",
+      "tool": "Maven/JUnit",
+      "detail": "Prueba automatizada aprobada.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml"
+    },
+    {
+      "case_id": "TC-F-023",
+      "status": "p",
+      "tool": "Maven/JUnit",
+      "detail": "Prueba automatizada aprobada.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml"
+    },
+    {
+      "case_id": "TC-F-024",
+      "status": "p",
+      "tool": "Maven/JUnit",
+      "detail": "Prueba automatizada aprobada.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml"
+    },
+    {
+      "case_id": "TC-F-025",
+      "status": "p",
+      "tool": "Maven/JUnit",
+      "detail": "Prueba automatizada aprobada.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml"
+    },
+    {
+      "case_id": "TC-NF-ACC-001",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Tab alcanzó cuatro campos y el botón; se registró la cuenta con teclado y Enter.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-001.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-002",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Cuatro campos con label, aria-invalid y error asociado; discrepancia de contraseñas anunciable.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-002.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-004",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Controles/imágenes sin nombre accesible: 0.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-004.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-005",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "El stock 5 und. y la alerta Stock bajo aparecen como texto visible.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-005.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-006",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Tab/Enter abrió el detalle; Cantidad recibió 2 y Agregar respondió al teclado.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-006.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-007",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Agregar, abrir carrito, cambiar cantidad y eliminar se completaron con teclado.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-007.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-008",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Regiones de anuncio después del cambio de cantidad: 2.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-008.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-009",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Controles sin etiqueta programática: 0/7; el formulario vacío mostró validación.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-009.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-010",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Compra completa, desde catálogo hasta seguimiento, con Tab, escritura y Enter.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-010.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-012",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Tab/Enter llegó a Gestión de productos, recorrió los seis controles y mostró foco visible; no se guardó ningún cambio.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-012.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-013",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Viewport CSS 683px equivalente al reflujo 200%; sin overflow y 7 tarjetas con botones visibles.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-013.png"
+    },
+    {
+      "case_id": "TC-NF-ACC-014",
+      "status": "p",
+      "tool": "axe-core/WCAG AA",
+      "detail": "axe-core no encontró violaciones de contraste en 9 páginas escaneadas.",
+      "evidence": "qa/artifacts/build-11-477be898/accessibility-axe/axe-results.json"
+    },
+    {
+      "case_id": "TC-NF-ACC-015",
+      "status": "p",
+      "tool": "Playwright; casos funcionales y accesibilidad",
+      "detail": "Productos, Carrito y Mis Pedidos mantienen navegación, foco y estado activo con teclado.",
+      "evidence": "qa/artifacts/build-11-477be898/pending-playwright/TC-NF-ACC-015.png"
+    },
+    {
+      "case_id": "TC-NF-COM-001",
+      "status": "p",
+      "tool": "Playwright",
+      "detail": "Prueba de compatibilidad ejecutada; código de salida 0.",
+      "evidence": "compatibility/playwright.log"
+    },
+    {
+      "case_id": "TC-NF-INT-001",
+      "status": "p",
+      "tool": "Maven/JUnit",
+      "detail": "Prueba automatizada aprobada.",
+      "evidence": "backend/target/surefire-reports/TEST-com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest.xml"
+    },
+    {
+      "case_id": "TC-NF-INT-002",
+      "status": "p",
+      "tool": "Behave/Selenium",
+      "detail": "Prueba automatizada aprobada.",
+      "evidence": "qa/artifacts/build-11-477be898/ui-behave/TESTS-carrito_pedidos.xml"
+    },
+    {
+      "case_id": "TC-NF-REN-001",
+      "status": "p",
+      "tool": "k6/smoke; k6/baseline; k6/moderate",
+      "detail": "Perfil smoke; umbrales cumplidos | Perfil baseline; umbrales cumplidos | Perfil moderate; umbrales cumplidos",
+      "evidence": "qa/artifacts/build-11-477be898/k6-smoke/summary.json; qa/artifacts/build-11-477be898/k6-baseline/summary.json; qa/artifacts/build-11-477be898/k6-moderate/summary.json"
+    },
+    {
+      "case_id": "TC-NF-REN-002",
+      "status": "p",
+      "tool": "k6/smoke; k6/baseline; k6/moderate",
+      "detail": "Perfil smoke; umbrales cumplidos | Perfil baseline; umbrales cumplidos | Perfil moderate; umbrales cumplidos",
+      "evidence": "qa/artifacts/build-11-477be898/k6-smoke/summary.json; qa/artifacts/build-11-477be898/k6-baseline/summary.json; qa/artifacts/build-11-477be898/k6-moderate/summary.json"
+    },
+    {
+      "case_id": "TC-NF-REN-003",
+      "status": "p",
+      "tool": "k6/stress",
+      "detail": "Perfil stress; umbrales cumplidos",
+      "evidence": "qa/artifacts/build-11-477be898/k6-stress/summary.json"
+    },
+    {
+      "case_id": "TC-NF-REN-004",
+      "status": "p",
+      "tool": "k6/spike",
+      "detail": "Perfil spike; umbrales cumplidos",
+      "evidence": "qa/artifacts/build-11-477be898/k6-spike/summary.json"
+    },
+    {
+      "case_id": "TC-NF-REN-005",
+      "status": "p",
+      "tool": "k6/sustained",
+      "detail": "Perfil sustained; umbrales cumplidos",
+      "evidence": "qa/artifacts/build-11-477be898/k6-sustained/summary.json"
+    },
+    {
+      "case_id": "TC-NF-SEG-001",
+      "status": "p",
+      "tool": "Newman; Newman",
+      "detail": "1 aserciones aprobadas. | 1 aserciones aprobadas.",
+      "evidence": "qa/artifacts/build-11-477be898/api/newman.json; qa/artifacts/build-11-477be898/api/newman.json"
+    }
+  ]
+}

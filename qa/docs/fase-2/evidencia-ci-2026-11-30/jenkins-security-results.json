@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "suite": "Seguridad API - autorización RNF02",
+  "environment": "QA aislado",
+  "case_id": "TC-NF-SEG-001",
+  "checks": [
+    {
+      "name": "perfil_sin_token",
+      "case_id": "TC-NF-SEG-001",
+      "requirement": "RNF02",
+      "status": "p",
+      "expected_http": 401,
+      "observed_http": 401,
+      "detail": "Respuesta de denegación sin password/stacktrace",
+      "seconds": 0.002
+    },
+    {
+      "name": "perfil_token_invalido",
+      "case_id": "TC-NF-SEG-001",
+      "requirement": "RNF02",
+      "status": "p",
+      "expected_http": 401,
+      "observed_http": 401,
+      "detail": "Respuesta de denegación sin password/stacktrace",
+      "seconds": 0.003
+    },
+    {
+      "name": "cliente_no_crea_producto",
+      "case_id": "TC-NF-SEG-001",
+      "requirement": "RNF02",
+      "status": "p",
+      "expected_http": 403,
+      "observed_http": 403,
+      "detail": "Respuesta de denegación sin password/stacktrace",
+      "seconds": 0.003
+    },
+    {
+      "name": "cliente_no_ve_pedidos_admin",
+      "case_id": "TC-NF-SEG-001",
+      "requirement": "RNF02",
+      "status": "p",
+      "expected_http": 403,
+      "observed_http": 403,
+      "detail": "Respuesta de denegación sin password/stacktrace",
+      "seconds": 0.002
+    },
+    {
+      "name": "cliente_no_ve_usuarios_admin",
+      "case_id": "TC-NF-SEG-001",
+      "requirement": "RNF02",
+      "status": "p",
+      "expected_http": 403,
+      "observed_http": 403,
+      "detail": "Respuesta de denegación sin password/stacktrace",
+      "seconds": 0.002
+    },
+    {
+      "name": "producto_denegado_no_publicado",
+      "case_id": "TC-NF-SEG-001",
+      "requirement": "RNF02",
+      "status": "p",
+      "expected_http": 200,
+      "observed_http": 200,
+      "detail": "El catálogo no contiene el producto rechazado",
+      "seconds": 0.0
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}
