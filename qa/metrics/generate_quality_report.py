@@ -706,14 +706,15 @@ def report_trends(repo: Path | None, summary: dict[str, Any]) -> tuple[str, str]
     by_run = {str(item["metadata"].get("run_id") or item["metadata"].get("build_id")): item for item in history}
     recent = sorted(by_run.values(), key=lambda item: str(item["metadata"].get("timestamp_utc") or ""), reverse=True)[:3]
     ci_rows = "".join(
-        "<tr><td>{}</td><td>{}</td><td><code>{}</code></td><td>{}</td><td>{}</td><td>{}</td><td>{:.2f}%</td></tr>".format(
+        "<tr><td>{}</td><td>{}</td><td><code>{}</code></td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>".format(
             html.escape(str(item["metadata"].get("timestamp_utc") or "N/A")),
             html.escape(str(item["metadata"].get("build_number") or item["metadata"].get("build_id") or "N/A")),
             html.escape(str(item["metadata"].get("commit") or "N/A")[:8]),
             item["summary"]["automated_linked_cases"]["total_executed"],
             item["summary"]["automated_linked_cases"]["passed"],
             item["summary"]["automated_linked_cases"]["failed"],
-            item["summary"]["automated_linked_cases"]["pass_rate_pct"],
+            ("N/A" if item["summary"]["automated_linked_cases"].get("pass_rate_pct") is None
+             else f"{item['summary']['automated_linked_cases']['pass_rate_pct']:.2f}%"),
         ) for item in recent
     )
     ci_table = ("<h2>Tendencia de CI (builds disponibles)</h2>"
