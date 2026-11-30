@@ -33,7 +33,17 @@
     "frontend/src/app/modules/carrito/checkout/checkout.component.ts"
   ],
   "acceptance_pending": [
-    "Run GitHub Actions and Jenkins on the implementation commit.",
-    "In QA browser, verify click opens WhatsApp with correct wa.me destination and prefilled message; do not send it."
-  ]
+    "Run the corrected branch through GitHub Actions and Jenkins; the first full run (46523645577) failed Newman and the old keyboard-navigation assertion, and the fixes are now committed for rerun.",
+    "In QA browser, verify the link opens WhatsApp with the correct wa.me destination and prefilled message; inspect the draft without sending it.",
+    "Register TC-F-026 in TestLink and add its real testcaseid before enabling publication."
+  ],
+  "diagnostic_ci_run": {
+    "run_id": 46523645577,
+    "result": "failure",
+    "causes": [
+      "Postman administrator credential did not match the QA seed.",
+      "TC-NF-ACC-010 still expected automatic redirect after confirmation."
+    ],
+    "correction_evidence": "../evidencia-ci-2026-11-30/build-5-failure-diagnosis.json"
+  }
 }

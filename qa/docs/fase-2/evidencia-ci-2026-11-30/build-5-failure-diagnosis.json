@@ -1,0 +1,36 @@
+{
+  "run_id": 46523645577,
+  "run_url": "https://github.com/LeWallcroft/dulcemiel-calidad/actions/runs/46523645577",
+  "head_sha": "42bf7dca440aff08c6779a0233b15999fd8d14e1",
+  "conclusion": "failure",
+  "passed_steps": [
+    "backend-maven-sql",
+    "frontend-unit-coverage",
+    "frontend-build",
+    "spotbugs",
+    "typescript",
+    "qa-compose",
+    "behave-selenium",
+    "compatibility",
+    "axe",
+    "security-api",
+    "k6-all-six-profiles",
+    "summary",
+    "testlink-dry-run",
+    "metrics-generation"
+  ],
+  "failed_steps": {
+    "newman": {
+      "observed": "Admin login case TC-F-017 expected HTTP 200 and got 401; dependent product/order requests then got HTTP 403.",
+      "cause": "The adminPassword stored in the Postman collection did not match the documented synthetic QA admin credential used by the isolated seed.",
+      "correction": "Synchronized the Postman collection variable from qa/infra/credenciales-manuales.qa.json without exposing the value in logs."
+    },
+    "pending_playwright": {
+      "observed": "TC-NF-ACC-010 timed out waiting for navigation to /seguimiento after order confirmation.",
+      "cause": "The updated checkout intentionally stays on the confirmation page to expose the WhatsApp coordination action; the old test still expected automatic navigation.",
+      "correction": "Updated the keyboard flow to verify the WhatsApp action and use the explicit tracking link; added TC-F-026 end-to-end checks of destination, message contents, privacy, and tracking availability."
+    }
+  },
+  "quality_gate": "failed because NEWMAN_OUTCOME and PENDING_PLAYWRIGHT_OUTCOME were failure; all other reported suite outcomes passed.",
+  "status": "Diagnostic evidence only; do not count as a passing CI run. A new full run is required after the corrections."
+}

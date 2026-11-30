@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the 49-case delivery matrix from the catalog and one CI current-run."""
+"""Build the 50-case delivery matrix from the 49-case workbook plus one supplement."""
 from __future__ import annotations
 
 import argparse
@@ -21,6 +21,19 @@ DATA_WITHOUT_SEPARATE_SOURCE_FIELD = {
     "TC-NF-REN-005": "Catálogo sintético; perfil k6 soak de 100 usuarios virtuales durante 10 minutos.",
 }
 
+SUPPLEMENTAL_CASES = [
+    (
+        "TC-F-026", "", "Requisito nuevo confirmado por usuario · coordinación de pago por WhatsApp "
+        "(asociado a HU06; CA por versionar y registrar en TestLink)", "", "",
+        "Cliente autenticado; carrito con productos y datos de entrega válidos; número comercial WhatsApp configurado. "
+        "Datos: pedido QA; número de pedido y total del servidor; datos personales sintéticos.",
+        "El pedido queda registrado; aparece un enlace descriptivo y accesible a WhatsApp en una nueva pestaña con "
+        "solicitud de coordinación, productos y total; se omiten datos personales innecesarios; seguimiento sigue "
+        "disponible; el pago solo se coordina, no se procesa en el sitio.",
+        "Requisito acordado 2026-11-30; sin estado histórico en el libro base.",
+    ),
+]
+
 
 def cell(value: object) -> str:
     return str(value or "").strip().replace("\r\n", "\n")
@@ -41,6 +54,8 @@ def main() -> None:
     rows = list(workbook["Casos de prueba"].values)
     if len(rows) - 1 != 49:
         raise ValueError(f"Se esperaban 49 casos; se hallaron {len(rows) - 1}")
+    matrix_rows = [*rows[1:], *SUPPLEMENTAL_CASES]
+    case_count = len(matrix_rows)
     run = json.loads(args.current_run.read_text(encoding="utf-8-sig"))
     results = {item["case_id"]: item for item in run["results"]}
     if len(results) != len(run["results"]):
@@ -52,11 +67,12 @@ def main() -> None:
     if set(results) - catalog_ids:
         raise ValueError(f"IDs de CI fuera del catálogo: {sorted(set(results) - catalog_ids)}")
     lines = [
-        "# Matriz integral de 49 casos de prueba",
+        f"# Matriz integral de {case_count} casos de prueba",
         "",
         f"**Fuente del catálogo:** `{args.catalog.name}` (SHA-256 `{catalog_sha256}`). "
         f"**Resultados por ID:** `{args.current_run.name}` (SHA-256 `{run_sha256}`). "
         f"**Corrida:** {args.run_url}. "
+        "El libro aporta 49 casos base; el caso suplementario TC-F-026 registra el requisito WhatsApp acordado. "
         "El resultado obtenido corresponde exclusivamente a esta corrida; los estados del libro fuente son históricos. "
         "La evidencia indicada es un artefacto de la corrida y debe consultarse junto con su commit y entorno QA.",
         "",
@@ -64,7 +80,7 @@ def main() -> None:
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     passed = failed = pending = 0
-    for row in rows[1:]:
+    for row in matrix_rows:
         case_id = cell(row[0])
         source = cell(row[5])
         if "Datos:" in source:
@@ -97,7 +113,7 @@ def main() -> None:
                   cell(row[7]), outcome, evidence]
         lines.append("| " + " | ".join(markdown(value) for value in fields) + " |")
     lines.extend(["", f"**Resultado del catálogo:** {passed} aprobados, {failed} no aprobados, "
-                  f"{pending} pendientes de 49. Aprobación de ejecutados: "
+                  f"{pending} pendientes de {case_count}. Aprobación de ejecutados: "
                   f"{passed}/{passed + failed} si el denominador de ejecutados es positivo.",
                   "", "Los dos casos de Narrador no se aprueban por inferencia de axe, DOM o teclado. "
                   "Defect leakage se mantiene bloqueado sin una liberación productiva observada.", ""])

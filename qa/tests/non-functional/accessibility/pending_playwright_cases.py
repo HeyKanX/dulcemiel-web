@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automatiza los ocho casos Playwright antes pendientes y produce JUnit trazable."""
+"""Automatiza casos funcionales y de accesibilidad de fase 2 con JUnit trazable."""
 from __future__ import annotations
 
 import json
@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import requests
 from playwright.sync_api import Locator, Page, expect, sync_playwright
@@ -399,28 +399,72 @@ def case_tc_acc_007(ctx: CaseContext) -> None:
     ctx.detail = "Agregar, abrir carrito, cambiar cantidad y eliminar se completaron con teclado."
 
 
-def case_tc_acc_010(ctx: CaseContext) -> None:
+def complete_checkout(ctx: CaseContext, keyboard_only: bool) -> Locator:
     register(ctx)
     login(ctx)
     open_products(ctx.page)
-    focus_via_tab(ctx.page, product_card(ctx.page).get_by_role("button", name="Agregar"))
-    ctx.page.keyboard.press("Enter")
+    if keyboard_only:
+        focus_via_tab(ctx.page, product_card(ctx.page).get_by_role("button", name="Agregar"))
+        ctx.page.keyboard.press("Enter")
+    else:
+        product_card(ctx.page).get_by_role("button", name="Agregar").click()
     ctx.page.get_by_text("Miel QA agregado al carrito.").wait_for()
-    focus_via_tab(ctx.page, ctx.page.get_by_role("link", name="Carrito"))
-    ctx.page.keyboard.press("Enter")
-    focus_via_tab(ctx.page, ctx.page.get_by_role("link", name="Proceder al checkout"))
-    ctx.page.keyboard.press("Enter")
+    if keyboard_only:
+        focus_via_tab(ctx.page, ctx.page.get_by_role("link", name="Carrito"))
+        ctx.page.keyboard.press("Enter")
+        focus_via_tab(ctx.page, ctx.page.get_by_role("link", name="Proceder al checkout"))
+        ctx.page.keyboard.press("Enter")
+    else:
+        ctx.page.get_by_role("link", name="Carrito").click()
+        ctx.page.get_by_role("link", name="Proceder al checkout").click()
     ctx.page.get_by_role("heading", name="Checkout").wait_for()
     ctx.page.locator(".list-group-item").wait_for()
     for name, value in (("contacto_nombre", "Cuenta QA"), ("contacto_telefono", "123456789"),
                         ("direccion_entrega", "Calle QA 1"), ("distrito", "Centro")):
-        focus_via_tab(ctx.page, ctx.page.locator(f'[formcontrolname="{name}"]'))
-        ctx.page.keyboard.type(value)
-    focus_via_tab(ctx.page, ctx.page.get_by_role("button", name="Confirmar pedido"))
-    ctx.page.keyboard.press("Enter")
+        field = ctx.page.locator(f'[formcontrolname="{name}"]')
+        if keyboard_only:
+            focus_via_tab(ctx.page, field)
+            ctx.page.keyboard.type(value)
+        else:
+            field.fill(value)
+    confirm = ctx.page.get_by_role("button", name="Confirmar pedido")
+    if keyboard_only:
+        focus_via_tab(ctx.page, confirm)
+        ctx.page.keyboard.press("Enter")
+    else:
+        confirm.click()
     ctx.page.get_by_text("creado correctamente.", exact=False).wait_for(timeout=20000)
+    return ctx.page.get_by_role("link", name="Coordinar pago por WhatsApp (abre una nueva pestaña)")
+
+
+def case_tc_acc_010(ctx: CaseContext) -> None:
+    whatsapp_link = complete_checkout(ctx, keyboard_only=True)
+    expect(whatsapp_link).to_be_visible()
+    expect(whatsapp_link).to_have_attribute("target", "_blank")
+    tracking = ctx.page.get_by_role("link", name="Ir al seguimiento de pedidos")
+    focus_via_tab(ctx.page, tracking)
+    ctx.page.keyboard.press("Enter")
     ctx.page.wait_for_url(lambda url: "/seguimiento" in url, timeout=20000)
-    ctx.detail = "Compra completa, desde catálogo hasta seguimiento, con Tab, escritura y Enter."
+    ctx.detail = "Pedido creado por teclado; enlaces a WhatsApp y seguimiento visibles y alcanzables con teclado."
+
+
+def case_tc_f_026(ctx: CaseContext) -> None:
+    whatsapp_link = complete_checkout(ctx, keyboard_only=False)
+    expect(whatsapp_link).to_be_visible()
+    expect(whatsapp_link).to_have_attribute("target", "_blank")
+    expect(whatsapp_link).to_have_attribute("rel", re.compile(r"noopener"))
+    href = whatsapp_link.get_attribute("href") or ""
+    parsed = urlparse(href)
+    message = parse_qs(parsed.query).get("text", [""])[0]
+    assert parsed.hostname == "wa.me" and parsed.path == "/51969892789", "Destino comercial WhatsApp incorrecto."
+    assert "PED-" in message and "Miel QA x 1" in message and "Total: S/ 12.50" in message, (
+        "El borrador de coordinación no contiene número, producto y total confirmados del pedido."
+    )
+    assert "123456789" not in message and "Calle QA 1" not in message and "Centro" not in message, (
+        "El mensaje de coordinación incluye datos personales/de entrega innecesarios."
+    )
+    assert ctx.page.get_by_role("link", name="Ir al seguimiento de pedidos").is_visible()
+    ctx.detail = "Pedido confirmado; enlace wa.me correcto con número, producto y total; sin teléfono/dirección; el mensaje no se envía automáticamente."
 
 
 def case_tc_acc_015(ctx: CaseContext) -> None:
@@ -448,6 +492,7 @@ CASES = [
     ("TC-NF-ACC-015", case_tc_acc_015),
     ("TC-F-006", case_tc_f_006),
     ("TC-F-011", case_tc_f_011),
+    ("TC-F-026", case_tc_f_026),
     ("TC-NF-ACC-004", case_tc_acc_004),
     ("TC-NF-ACC-005", case_tc_acc_005),
     ("TC-NF-ACC-008", case_tc_acc_008),

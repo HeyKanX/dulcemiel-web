@@ -63,8 +63,16 @@ def main():
     if missing:
         print(f"Faltan casos en el mapa de TestLink: {missing}", file=sys.stderr)
         return 2
+    unregistered = sorted(
+        case_id for case_id in {item["case_id"] for item in results}
+        if not case_map[case_id].get("testcaseid")
+    )
+    if args.publish and unregistered:
+        print(f"No se publican resultados: falta registrar en TestLink {unregistered}.", file=sys.stderr)
+        return 2
     if not args.publish:
-        print(f"Simulación TestLink válida: {len(results)} casos mapeados; "
+        print(f"Simulación TestLink válida: {len(results)} casos en mapa, "
+              f"{len(results) - len(unregistered)} registrados y {len(unregistered)} pendientes de registro; "
               f"{sum(x['status']=='p' for x in results)} aprobados, "
               f"{sum(x['status']=='f' for x in results)} no aprobados.")
         return 0

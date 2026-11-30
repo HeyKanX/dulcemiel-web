@@ -25,7 +25,7 @@ El publicador envía resultados por XML-RPC únicamente cuando se ejecuta con `-
 
 Estados TestLink: `p` aprobado, `f` no aprobado, `b` bloqueado. No se deben copiar resultados históricos a `current-run.json`.
 
-El mapa `results/case-id-map.json` enlaza los IDs funcionales con los casos ya registrados en TestLink. Los IDs deben verificarse contra la instancia del proyecto antes de publicar.
+El mapa `results/case-id-map.json` enlaza los IDs funcionales con TestLink. Un caso complementario puede estar en el mapa con `registration_status: pending` y sin `testcaseid`; la validación en seco acepta su trazabilidad local, pero `--publish` debe detenerse hasta registrar el caso y asociar su ID real. No se deben inventar IDs externos.
 
 ## Credenciales Jenkins
 
