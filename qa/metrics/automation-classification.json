@@ -1,11 +1,13 @@
 {
   "schema_version": "1.0",
   "as_of_commit": "b1908caf55c472608dd8ef1d32c6e3562c59cbaf",
-  "source": "qa/testlink/results/case-id-map.json cotejado con definiciones ejecutables/mapeos de qa/tests y qa/testlink/generate_current_run.py",
+  "source": "qa/testlink/results/case-id-map.json cotejado con definiciones ejecutables/mapeos de qa/tests y qa/testlink/generate_current_run.py; requisito WhatsApp y clasificación de brecha agregados el 2026-11-30",
   "manual_only_policy": "Solo casos que exigen confirmar salida hablada real con lector de pantalla; pruebas de teclado/navegación restantes permanecen en el alcance automatizable.",
+  "supplemental_classification_date": "2026-11-30",
+  "supplemental_case_note": "TC-F-026 coordina pago por WhatsApp; tiene pruebas unitarias locales, pero el flujo de aceptación integrado sigue siendo una brecha automatizable hasta su registro formal y ejecución en CI.",
   "counts": {
     "automated_linked": 47,
-    "automation_gap": 0,
+    "automation_gap": 1,
     "manual_only": 2
   },
   "cases": [
@@ -469,6 +471,15 @@
         "qa/testlink/generate_current_run.py#BACKEND_CASES"
       ],
       "reason": "Prueba de integración SQL Server ejecutable y mapeada a TestLink."
+    },
+    {
+      "case_id": "TC-F-026",
+      "name": "TC-F-026 - Coordinar el pago del pedido por WhatsApp",
+      "mode": "automation_gap",
+      "evidence_sources": [
+        "frontend/tests/unit/carrito/checkout.component.spec.ts"
+      ],
+      "reason": "Hay pruebas unitarias locales para generar el enlace y evitar exponer datos personales, pero falta automatizar la aceptación integrada desde creación del pedido hasta verificación del enlace; queda como brecha automatizable hasta CI y aceptación."
     }
   ]
 }

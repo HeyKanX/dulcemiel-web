@@ -1,0 +1,39 @@
+{
+  "case_id": "TC-F-026",
+  "date": "2026-11-30",
+  "scope": "Pruebas locales del cambio de coordinación de pago por WhatsApp; no equivale a aceptación end-to-end ni a CI.",
+  "environment": {
+    "os": "Windows 10",
+    "node": "v24.14.0",
+    "npm": "11.11.0",
+    "browser": "Chrome Headless 158.0.0.0"
+  },
+  "commands": [
+    {
+      "command": "npm test -- --watch=false --browsers=ChromeHeadless",
+      "result": "passed",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "related_new_case_tests": 2
+    },
+    {
+      "command": "npm run build",
+      "result": "passed",
+      "exit_code": 0,
+      "notes": [
+        "SCSS budget warning in listado-productos.component.scss (3.42 kB; budget 2.00 kB).",
+        "Two existing selector parse warnings for .form-floating>~label."
+      ]
+    }
+  ],
+  "evidence_sources": [
+    "frontend/tests/unit/carrito/checkout.component.spec.ts",
+    "frontend/src/app/modules/carrito/checkout/checkout.component.ts"
+  ],
+  "acceptance_pending": [
+    "Run GitHub Actions and Jenkins on the implementation commit.",
+    "In QA browser, verify click opens WhatsApp with correct wa.me destination and prefilled message; do not send it."
+  ]
+}
