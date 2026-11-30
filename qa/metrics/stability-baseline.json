@@ -1,82 +1,103 @@
 {
-  "schema_version": "1.0",
-  "measured_at_utc": "2026-11-13T03:00:00Z",
+  "schema_version": "1.1",
+  "measured_at_utc": "2026-11-30T03:50:32+00:00",
   "provider": "QA local",
-  "environment": "QA local aislado; Chrome/Chromium Playwright; same local SQL QA seed.",
+  "environment": "QA local aislado dmqa-phase2; Chromium Playwright 1.58.0; misma semilla SQL; 14 IDs secuenciales",
   "application_and_test_fingerprint": {
-    "backend/src": "c8a2ea0f898fad6ed0e943ef77fb55ade29a448a",
-    "frontend/src": "db92f4d43b9aa0edac41b2476ffcdf6fada17522",
-    "qa/tests/non-functional/accessibility/pending_playwright_cases.py": "1517f51242f7d832fdb95420ca664d49057f6e84"
+    "backend/src": "0fbea55ff0a8d1460f5cc600d9661a28f7239513",
+    "frontend/src": "c886f0933a2e5c42ba555f73c918e8afd966706f",
+    "qa/tests/non-functional/accessibility/pending_playwright_cases.py": "36ef91b5325ae48364c330159c1a43e36be94f68"
   },
-  "note": "Tres ejecuciones secuenciales del mismo conjunto de ocho casos; el fingerprint debe coincidir para comparar builds futuros.",
+  "note": "Solo estos IDs y corridas con la misma versión y entorno forman el denominador; no representa todas las suites.",
   "runs": [
     {
-      "run_id": "local-phase1-integration",
-      "results_path": "qa/artifacts/pending-playwright-integration-final/results.json",
+      "run_id": "phase2-flaky-1",
+      "results_path": "qa/docs/fase-2/evidencia-estabilidad-2026-11-29/phase2-flaky-1-results.json",
+      "sha256": "cafccc3e54f55b1cbea5d9ce44e9d52670152a5935b931c98d086fb0da7c3863",
       "statuses": {
         "TC-F-006": "p",
         "TC-F-011": "p",
-        "TC-NF-ACC-004": "f",
+        "TC-NF-ACC-001": "p",
+        "TC-NF-ACC-002": "p",
+        "TC-NF-ACC-004": "p",
         "TC-NF-ACC-005": "p",
-        "TC-NF-ACC-008": "f",
-        "TC-NF-ACC-009": "f",
+        "TC-NF-ACC-006": "p",
+        "TC-NF-ACC-007": "p",
+        "TC-NF-ACC-008": "p",
+        "TC-NF-ACC-009": "p",
+        "TC-NF-ACC-010": "p",
         "TC-NF-ACC-012": "p",
-        "TC-NF-ACC-013": "p"
+        "TC-NF-ACC-013": "p",
+        "TC-NF-ACC-015": "p"
       },
-      "commit": "39bbd975c3bd9781d01a8754402373d0e90ee981",
-      "environment": "QA local aislado; Chromium/Playwright; misma semilla SQL QA; ocho IDs Playwright; ejecución secuencial.",
+      "commit": "b1908caf55c472608dd8ef1d32c6e3562c59cbaf",
+      "environment": "QA local aislado dmqa-phase2; Chromium Playwright 1.58.0; misma semilla SQL; 14 IDs secuenciales",
       "retry_count": 0,
-      "retry_policy": "Sin reintentos configurados."
+      "retry_policy": "El runner ejecuta cada ID una vez, sin reintentos."
     },
     {
-      "run_id": "local-phase1-flaky-2",
-      "results_path": "qa/artifacts/pending-playwright-flaky-2/results.json",
+      "run_id": "phase2-flaky-2",
+      "results_path": "qa/docs/fase-2/evidencia-estabilidad-2026-11-29/phase2-flaky-2-results.json",
+      "sha256": "3ca7c7a5888949b932fb1eac983349699e5570b8610a25005d4538a0cc6b7414",
       "statuses": {
         "TC-F-006": "p",
         "TC-F-011": "p",
-        "TC-NF-ACC-004": "f",
+        "TC-NF-ACC-001": "p",
+        "TC-NF-ACC-002": "p",
+        "TC-NF-ACC-004": "p",
         "TC-NF-ACC-005": "p",
-        "TC-NF-ACC-008": "f",
-        "TC-NF-ACC-009": "f",
+        "TC-NF-ACC-006": "p",
+        "TC-NF-ACC-007": "p",
+        "TC-NF-ACC-008": "p",
+        "TC-NF-ACC-009": "p",
+        "TC-NF-ACC-010": "p",
         "TC-NF-ACC-012": "p",
-        "TC-NF-ACC-013": "p"
+        "TC-NF-ACC-013": "p",
+        "TC-NF-ACC-015": "p"
       },
-      "commit": "39bbd975c3bd9781d01a8754402373d0e90ee981",
-      "environment": "QA local aislado; Chromium/Playwright; misma semilla SQL QA; ocho IDs Playwright; ejecución secuencial.",
+      "commit": "b1908caf55c472608dd8ef1d32c6e3562c59cbaf",
+      "environment": "QA local aislado dmqa-phase2; Chromium Playwright 1.58.0; misma semilla SQL; 14 IDs secuenciales",
       "retry_count": 0,
-      "retry_policy": "Sin reintentos configurados."
+      "retry_policy": "El runner ejecuta cada ID una vez, sin reintentos."
     },
     {
-      "run_id": "local-phase1-flaky-3",
-      "results_path": "qa/artifacts/pending-playwright-flaky-3/results.json",
+      "run_id": "phase2-flaky-3",
+      "results_path": "qa/docs/fase-2/evidencia-estabilidad-2026-11-29/phase2-flaky-3-results.json",
+      "sha256": "5e67530479e2fbe38ceb7d8ad6ba26d00721e707e6d90d6a27f57ed3ced29d95",
       "statuses": {
         "TC-F-006": "p",
         "TC-F-011": "p",
-        "TC-NF-ACC-004": "f",
+        "TC-NF-ACC-001": "p",
+        "TC-NF-ACC-002": "p",
+        "TC-NF-ACC-004": "p",
         "TC-NF-ACC-005": "p",
-        "TC-NF-ACC-008": "f",
-        "TC-NF-ACC-009": "f",
+        "TC-NF-ACC-006": "p",
+        "TC-NF-ACC-007": "p",
+        "TC-NF-ACC-008": "p",
+        "TC-NF-ACC-009": "p",
+        "TC-NF-ACC-010": "p",
         "TC-NF-ACC-012": "p",
-        "TC-NF-ACC-013": "p"
+        "TC-NF-ACC-013": "p",
+        "TC-NF-ACC-015": "p"
       },
-      "commit": "39bbd975c3bd9781d01a8754402373d0e90ee981",
-      "environment": "QA local aislado; Chromium/Playwright; misma semilla SQL QA; ocho IDs Playwright; ejecución secuencial.",
+      "commit": "b1908caf55c472608dd8ef1d32c6e3562c59cbaf",
+      "environment": "QA local aislado dmqa-phase2; Chromium Playwright 1.58.0; misma semilla SQL; 14 IDs secuenciales",
       "retry_count": 0,
-      "retry_policy": "Sin reintentos configurados."
+      "retry_policy": "El runner ejecuta cada ID una vez, sin reintentos."
     }
   ],
   "control": {
-    "commit": "39bbd975c3bd9781d01a8754402373d0e90ee981",
-    "environment": "QA local aislado; Chromium/Playwright; misma semilla SQL QA; ocho IDs Playwright; ejecución secuencial.",
+    "commit": "b1908caf55c472608dd8ef1d32c6e3562c59cbaf",
+    "environment": "QA local aislado dmqa-phase2; Chromium Playwright 1.58.0; misma semilla SQL; 14 IDs secuenciales",
     "repeat_count": 3,
-    "case_count_per_run": 8,
+    "case_count_per_run": 14,
     "retry_policy": "Sin reintentos configurados; retries por corrida: 0.",
-    "comparison_rule": "Solo comparar las tres corridas con estos hashes de código y el ambiente indicado. Una ejecución en otro commit no se mezcla en este estimado."
+    "comparison_rule": "Comparar solo estas corridas con el mismo fingerprint y entorno. Cambios posteriores invalidan el estimado."
   },
   "result": {
-    "cases_repeated": 8,
+    "cases_repeated": 14,
     "cases_flaky": 0,
     "flaky_rate_pct": 0.0,
-    "interpretation": "0/8 = 0% en esta muestra significa que los ocho casos conservaron el mismo estado en las tres repeticiones controladas. No afirma estabilidad de todas las suites ni de commits distintos."
+    "interpretation": "0/14 en 3 repeticiones controladas; no extrapolar a otras suites o versiones."
   }
 }

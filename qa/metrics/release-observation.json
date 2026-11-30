@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "release_status": "not_released",
+  "deployment_status": "Desplegado en Azure como entorno no productivo; sin usuarios naturales",
+  "confirmed_by": "Responsable del proyecto, 2026-11-29",
+  "release_version": null,
+  "release_commit": null,
+  "release_date": null,
+  "observation_window": null,
+  "incident_source": null,
+  "pre_release_defect_ids": null,
+  "post_release_defect_ids": null,
+  "measurement_policy": "Calcular únicamente después de liberar una versión identificada y cerrar una ventana de observación con fuente de incidencias confirmadas. Los defectos de QA en Azure no productivo no son fugas a producción."
+}

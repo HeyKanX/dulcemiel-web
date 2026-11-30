@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="17.474" tests="12" errors="0" skipped="0" failures="0">
+  <testcase name="registroYLoginConPersistenciaReal" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="1.015">
+    </testcase>
+  <testcase name="carritoAgregarYRechazarCantidadSuperiorAlStock" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.106" />
+  <testcase name="registroRechazaContrasenasDistintasSinPersistir" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.022" />
+  <testcase name="pedidoConTelefonoInvalidoNoCambiaDatos" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.05" />
+  <testcase name="cantidadNegativaNoAlteraCarrito" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.047" />
+  <testcase name="administradorPuedeCrearProductoSinImagenYQuedaPersistido" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.068" />
+  <testcase name="comprasConcurrentesNoSobrevendenProducto" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.091" />
+  <testcase name="carritoRechazaCantidadCeroSinPersistirEnSqlServer" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.042" />
+  <testcase name="cantidadFraccionariaOFueraDeRangoNoAlteraCarrito" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.049" />
+  <testcase name="productoRechazaNumerosInvalidosSinPersistir" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.056" />
+  <testcase name="pedidoCreaDetalleReduceStockYVaciaCarrito" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.056" />
+  <testcase name="clienteNoAccedeListadoAdministrativo" classname="com.dulcemiel.backend.controller.ApiSqlServerIntegrationTest" time="0.029" />
+</testsuite>
