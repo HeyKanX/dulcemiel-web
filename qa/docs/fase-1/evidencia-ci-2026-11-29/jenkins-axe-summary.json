@@ -1,0 +1,67 @@
+{
+  "source_file": "accessibility-axe/axe-results.json",
+  "source_sha256": "F34D8AA2D4A2E6B6D4702EA920304DDB1F499FC6AD55FF740FC7834A3CC9BB43",
+  "axe_version": "4.14.0",
+  "routes": [
+    {
+      "route": "/",
+      "violations": 0,
+      "incomplete": 0,
+      "navigation_error": false
+    },
+    {
+      "route": "/auth/register",
+      "violations": 0,
+      "incomplete": 0,
+      "navigation_error": false
+    },
+    {
+      "route": "/auth/login",
+      "violations": 0,
+      "incomplete": 0,
+      "navigation_error": false
+    },
+    {
+      "route": "/productos",
+      "violations": 0,
+      "incomplete": 0,
+      "navigation_error": false
+    },
+    {
+      "route": "/productos/1",
+      "violations": 0,
+      "incomplete": 0,
+      "navigation_error": false
+    },
+    {
+      "route": "/carrito",
+      "violations": 0,
+      "incomplete": 0,
+      "navigation_error": false
+    },
+    {
+      "route": "/carrito/checkout",
+      "violations": 0,
+      "incomplete": 0,
+      "navigation_error": false
+    },
+    {
+      "route": "/seguimiento",
+      "violations": 0,
+      "incomplete": 0,
+      "navigation_error": false
+    },
+    {
+      "route": "/dashboard",
+      "violations": 0,
+      "incomplete": 0,
+      "navigation_error": false
+    }
+  ],
+  "totals": {
+    "pages": 9,
+    "violations": 0.0,
+    "incomplete": 0.0,
+    "navigation_errors": 0
+  }
+}

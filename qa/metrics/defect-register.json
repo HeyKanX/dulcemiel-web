@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
   "project": "Dulce Miel",
-  "environment": "QA local efímero phase2-47311c38; frontend 127.0.0.1:54200, API 127.0.0.1:55001 y SQL aislado del proyecto dm-phase2-47311c38",
-  "detected_commit": "885fe83e069724d622733f8d2668fee957d7a486 (base; correcciones locales sin commit)",
+  "environment": "Registro histórico de varios entornos QA; último retest en GitHub Actions y Jenkins con Docker Compose aislado",
+  "detected_commit": "Varios commits históricos; último retest df89d72b9c552c50e2fbca4cad4f72f9d087c6bd",
   "triage_policy": {
     "confirmed": "Reproducible test failure corroborated by the rendered DOM or current template; not a failure inferred from status alone.",
     "severity": {
@@ -69,7 +69,7 @@
     },
     {
       "defect_id": "DEF-ACC-003",
-      "status": "confirmed_open",
+      "status": "verified_closed",
       "severity": "Alta",
       "title": "El checkout no asocia los campos a sus ayudas y mensajes de validación",
       "case_ids": [
@@ -93,9 +93,11 @@
       "evidence_files": [
         "qa/artifacts/build-16-48a2e976/pending-playwright/TC-NF-ACC-009.png"
       ],
-      "latest_evidence_interpretation": "GitHub Actions run 46318833139: TC-NF-ACC-009 falló con 0/7 etiquetas ausentes; el fallo era la falta de aria-describedby. En QA aislado local, el retest phase1-retest aprobó con los siete campos descritos; cierre pendiente de CI del nuevo SHA.",
-      "fix_status": "implemented_locally_pending_ci",
-      "fix_evidence": "qa/docs/fase-1/evidencia-local-2026-11-29/playwright-results.json, playwright-junit.xml y TC-NF-ACC-009.png; GitHub Actions run 46318833139 como evidencia previa"
+      "latest_evidence_interpretation": "TC-NF-ACC-009 aprobó en GitHub Actions run 46341351886 y Jenkins #9 sobre df89d72; ambos Quality Gates aprobaron. Los siete campos conservaron etiqueta y descripción programática y el formulario mostró validación.",
+      "fix_status": "ci_verified",
+      "fix_evidence": "qa/docs/fase-1/evidencia-ci-2026-11-29/github-current-run.json, jenkins-current-run.json, github-TC-NF-ACC-009.png y jenkins-TC-NF-ACC-009.png",
+      "verified_commit": "df89d72b9c552c50e2fbca4cad4f72f9d087c6bd",
+      "verified_runs": ["GitHub Actions 46341351886", "Jenkins DulceMiel-QA #9"]
     },
     {
       "defect_id": "DEF-ACC-004",
@@ -241,7 +243,7 @@
     },
     {
       "defect_id": "DEF-ACC-007",
-      "status": "confirmed_open",
+      "status": "verified_closed",
       "severity": "Media",
       "title": "El menú de cuenta reemplaza el nombre visible por otro nombre accesible",
       "case_ids": ["TC-NF-ACC-015"],
@@ -252,12 +254,14 @@
       "recorded_on": "2026-11-29",
       "deduplication_key": "DEF-ACC-007",
       "release_association": "Sin versión liberada y ventana posliberación; no usar para leakage.",
-      "fix_status": "implemented_locally_pending_ci",
-      "fix_evidence": "qa/docs/fase-1/evidencia-local-2026-11-29/axe-primer-hallazgos.csv y axe-final-resumen.json"
+      "fix_status": "ci_verified",
+      "fix_evidence": "qa/docs/fase-1/evidencia-local-2026-11-29/axe-primer-hallazgos.csv y axe-final-resumen.json; qa/docs/fase-1/evidencia-ci-2026-11-29/github-quality-summary.json y jenkins-quality-summary.json (axe-core passed)",
+      "verified_commit": "df89d72b9c552c50e2fbca4cad4f72f9d087c6bd",
+      "verified_runs": ["GitHub Actions 46341351886", "Jenkins DulceMiel-QA #9"]
     },
     {
       "defect_id": "DEF-ACC-008",
-      "status": "confirmed_open",
+      "status": "verified_closed",
       "severity": "Alta",
       "title": "La cantidad del detalle de producto carece de etiqueta programática",
       "case_ids": ["TC-NF-ACC-006"],
@@ -268,12 +272,14 @@
       "recorded_on": "2026-11-29",
       "deduplication_key": "DEF-ACC-008",
       "release_association": "Sin versión liberada y ventana posliberación; no usar para leakage.",
-      "fix_status": "implemented_locally_pending_ci",
-      "fix_evidence": "qa/docs/fase-1/evidencia-local-2026-11-29/axe-primer-hallazgos.csv y axe-final-resumen.json"
+      "fix_status": "ci_verified",
+      "fix_evidence": "qa/docs/fase-1/evidencia-local-2026-11-29/axe-primer-hallazgos.csv y axe-final-resumen.json; qa/docs/fase-1/evidencia-ci-2026-11-29/github-quality-summary.json y jenkins-quality-summary.json (axe-core passed)",
+      "verified_commit": "df89d72b9c552c50e2fbca4cad4f72f9d087c6bd",
+      "verified_runs": ["GitHub Actions 46341351886", "Jenkins DulceMiel-QA #9"]
     },
     {
       "defect_id": "DEF-ACC-009",
-      "status": "confirmed_open",
+      "status": "verified_closed",
       "severity": "Media",
       "title": "Contraste del texto alternativo del producto no verificable sobre degradado",
       "case_ids": ["TC-NF-ACC-014"],
@@ -284,12 +290,14 @@
       "recorded_on": "2026-11-29",
       "deduplication_key": "DEF-ACC-009",
       "release_association": "Sin versión liberada y ventana posliberación; no usar para leakage.",
-      "fix_status": "implemented_locally_pending_ci",
-      "fix_evidence": "qa/docs/fase-1/evidencia-local-2026-11-29/axe-primer-resumen.json y axe-final-resumen.json"
+      "fix_status": "ci_verified",
+      "fix_evidence": "qa/docs/fase-1/evidencia-local-2026-11-29/axe-primer-resumen.json y axe-final-resumen.json; qa/docs/fase-1/evidencia-ci-2026-11-29/github-quality-summary.json y jenkins-quality-summary.json (axe-core passed)",
+      "verified_commit": "df89d72b9c552c50e2fbca4cad4f72f9d087c6bd",
+      "verified_runs": ["GitHub Actions 46341351886", "Jenkins DulceMiel-QA #9"]
     },
     {
       "defect_id": "DEF-INT-006",
-      "status": "confirmed_open",
+      "status": "verified_closed",
       "severity": "Media",
       "title": "El catálogo no vuelve a solicitar productos al recargar con sesión activa",
       "case_ids": [
@@ -318,27 +326,25 @@
       "deduplication_key": "DEF-INT-006",
       "release_association": "Sin versión liberada y periodo posliberación vinculados; no usar para calcular leakage.",
       "version_evidence_reference": "github-actions-build-8-2026-11-13",
-      "latest_evidence_interpretation": "Causa raíz confirmada por NG0200 en la reproducción phase1-diagnostic. TC-NF-INT-002 aprobó después de la corrección en phase1-after; Behave completo aprobó 10/10 en phase1-regression. Cierre pendiente de CI del nuevo SHA.",
-      "fix_status": "implemented_locally_pending_ci",
-      "fix_evidence": "qa/docs/fase-1/evidencia-local-2026-11-29/int-002-diagnostico-ng0200.xml, int-002-retest.xml y behave-carrito-regresion.xml"
+      "latest_evidence_interpretation": "Causa raíz NG0200 corroborada localmente. TC-NF-INT-002 aprobó en GitHub Actions run 46341351886 y Jenkins #9 sobre df89d72; ambos Quality Gates aprobaron.",
+      "fix_status": "ci_verified",
+      "fix_evidence": "qa/docs/fase-1/evidencia-local-2026-11-29/int-002-diagnostico-ng0200.xml e int-002-retest.xml; qa/docs/fase-1/evidencia-ci-2026-11-29/github-behave-carrito.xml, jenkins-behave-carrito.xml, github-current-run.json y jenkins-current-run.json",
+      "verified_commit": "df89d72b9c552c50e2fbca4cad4f72f9d087c6bd",
+      "verified_runs": ["GitHub Actions 46341351886", "Jenkins DulceMiel-QA #9"]
     }
   ],
   "date_policy": "recorded_on es la fecha del registro estructurado; first_observed_on queda null cuando no consta en la evidencia original. No sustituir una fecha desconocida por la fecha de registro.",
   "deduplication_policy": "Un registro por defecto raíz confirmado, identificado por defect_id/deduplication_key; varios casos asociados al mismo defecto no incrementan el conteo.",
   "last_reconciled_run": {
     "provider": "GitHub Actions",
-    "run_id": "43414310448",
-    "build_number": 16,
-    "commit": "2569f4358502fc0725a318b002f50798a823d0c0",
-    "date": "2026-11-13",
+    "run_id": "46341351886",
+    "build_number": 2,
+    "commit": "df89d72b9c552c50e2fbca4cad4f72f9d087c6bd",
+    "date": "2026-11-29",
     "unique_automated_cases": 36,
-    "failed_case_ids": [
-      "TC-NF-ACC-004",
-      "TC-NF-ACC-008",
-      "TC-NF-ACC-009",
-      "TC-NF-ACC-014",
-      "TC-NF-INT-002"
-    ],
-    "interpretation": "Cinco casos fallidos no significan cinco defectos confirmados. Cuatro se vincularon a defectos de accesibilidad ya triados; el caso de integración permanece reproducible y con causa raíz pendiente."
+    "failed_case_ids": [],
+    "jenkins_build": 9,
+    "jenkins_result": "SUCCESS",
+    "interpretation": "Los 36 IDs automatizados de la corrida aprobaron en GitHub Actions y Jenkins sobre el mismo commit; 13 IDs del catálogo siguen sin resultado en esas corridas. El registro histórico conserva siete defectos abiertos que requieren retest específico antes de cerrarse."
   }
 }

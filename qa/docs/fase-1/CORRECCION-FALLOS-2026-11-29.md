@@ -32,4 +32,28 @@ El escaneo axe completo identificó dos causas adicionales: el menú de cuenta u
 - [Resumen axe final](evidencia-local-2026-11-29/axe-final-resumen.json)
 - [Resultado axe final por ruta y regla](evidencia-local-2026-11-29/axe-final-resultados.json)
 
-Los defectos corregidos localmente permanecen `confirmed_open` con `fix_status=implemented_locally_pending_ci` en el registro. Para cerrarlos se requiere ejecutar el pipeline sobre el nuevo SHA, enlazar sus artefactos y comprobar que las suites y el Quality Gate aprueban. Un cambio posterior de código o pruebas exige otro retest.
+## Verificación en CI y cierre de fase 1
+
+Se ejecutó el mismo commit de código y pruebas, `df89d72b9c552c50e2fbca4cad4f72f9d087c6bd`, en [GitHub Actions run 46341351886](https://github.com/LeWallcroft/dulcemiel-calidad/actions/runs/46341351886) y [Jenkins DulceMiel-QA #9](http://localhost:8080/job/DulceMiel-QA/9/). Ambos terminaron **SUCCESS**, incluyeron el Quality Gate aprobado y dejaron reportes de la corrida. La publicación en TestLink estuvo desactivada; sí se validó el mapeo y se generó `current-run.json` en ambos.
+
+| Evidencia | GitHub Actions | Jenkins #9 |
+| --- | ---: | ---: |
+| IDs automatizados con resultado | 36/36 aprobados | 36/36 aprobados |
+| `TC-NF-INT-002` | aprobado | aprobado |
+| `TC-NF-ACC-009` | aprobado | aprobado |
+| Rutas axe-core | 9/9 aprobadas; 0 violaciones, 0 inconclusas, 0 errores de navegación | 9/9 aprobadas; 0 violaciones, 0 inconclusas, 0 errores de navegación |
+| K6 | 6/6 perfiles con 5/5 umbrales cada uno | 6/6 perfiles con 5/5 umbrales cada uno |
+| Cobertura Java, líneas / ramas | 235/469 = 50,11 % / 104/362 = 28,73 % | 235/469 = 50,11 % / 104/362 = 28,73 % |
+| Cobertura Angular, líneas / ramas | 68/93 = 73,12 % / 14/25 = 56 % | 68/93 = 73,12 % / 14/25 = 56 % |
+
+Se conservaron los [resúmenes de GitHub Actions](evidencia-ci-2026-11-29/github-quality-summary.json), [resúmenes de Jenkins](evidencia-ci-2026-11-29/jenkins-quality-summary.json), [resultados por ID de GitHub Actions](evidencia-ci-2026-11-29/github-current-run.json), [resultados por ID de Jenkins](evidencia-ci-2026-11-29/jenkins-current-run.json), XML de Behave de [GitHub Actions](evidencia-ci-2026-11-29/github-behave-carrito.xml) y [Jenkins](evidencia-ci-2026-11-29/jenkins-behave-carrito.xml), capturas del checkout de [GitHub Actions](evidencia-ci-2026-11-29/github-TC-NF-ACC-009.png) y [Jenkins](evidencia-ci-2026-11-29/jenkins-TC-NF-ACC-009.png), y resúmenes axe derivados del JSON completo de [GitHub Actions](evidencia-ci-2026-11-29/github-axe-summary.json) y [Jenkins](evidencia-ci-2026-11-29/jenkins-axe-summary.json). Cada resumen axe incluye el SHA-256 de su fuente archivada en el pipeline.
+
+Con esta evidencia se cierran en el [registro de defectos](../../metrics/defect-register.json) `DEF-INT-006`, `DEF-ACC-003`, `DEF-ACC-007`, `DEF-ACC-008` y `DEF-ACC-009`. El registro conserva **7 defectos históricos abiertos**; los 36/36 aprobados de este build no prueban por sí solos el cierre de todos ellos. El valor `confirmed_count=0` del resumen CI significa cero defectos confirmados **vinculados a casos fallidos de esta corrida**, no cero defectos pendientes en el registro. El resumen fue generado antes de este cambio documental y por eso muestra 12 abiertos en su instantánea; el registro actualizado tiene 7.
+
+## Brechas que continúan para el cierre del proyecto
+
+El catálogo tiene 49 casos: 36 con resultado automatizado en esta corrida y **13 sin resultado**. De esos 13, 11 son brechas de automatización y 2 son exclusivamente manuales; la clasificación de automatización sigue siendo 36/47 = **76,60 %**, mientras la cobertura de ejecución del catálogo es 36/49 = **73,47 %**. No debe confundirse el 100 % de aprobación de los 36 ejecutados con el 100 % de objetivos o requisitos.
+
+`defect_leakage` permanece **N/A** porque no existe una liberación con ventana de observación y fuente de incidencias posliberación vinculada. La tasa flaky del commit actual también es **N/A** porque el fingerprint no coincide con la muestra histórica; el 0/8 en tres corridas pertenece a otro commit y entorno. Para medirla aquí se requieren repeticiones controladas sobre este SHA. El reporte conserva 9 hallazgos SpotBugs existentes (0 nuevos) y 0 diagnósticos TypeScript nuevos. Jenkins mostró un aviso de `npm audit` de 74 dependencias reportadas (4 low, 36 moderate, 29 high, 5 critical); requiere auditoría y triage por dependencia, alcance y ruta de uso antes de tratarlo como defectos confirmados del producto.
+
+La **fase 1 de corrección y retest** queda cerrada para los cinco defectos indicados. El cierre del proyecto según la nueva rúbrica requiere completar los 13 casos sin resultado, reconciliar los 7 defectos históricos, medir estabilidad actual y leakage con fuente válida, y consolidar la trazabilidad de objetivos y resultados. Un cambio posterior de código o pruebas exige otro retest.
