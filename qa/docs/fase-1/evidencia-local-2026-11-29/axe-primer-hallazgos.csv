@@ -1,0 +1,6 @@
+﻿ruta,regla,impacto,ayuda,elementos,selectores,wcag
+/productos/1,label-content-name-mismatch,serious,Elements must have their visible text as part of their accessible name,1,#navbarDropdown,wcag21a wcag253
+/productos/1,label,critical,Form elements must have labels,1,input,wcag2a wcag412
+/carrito,label-content-name-mismatch,serious,Elements must have their visible text as part of their accessible name,1,#navbarDropdown,wcag21a wcag253
+/carrito/checkout,label-content-name-mismatch,serious,Elements must have their visible text as part of their accessible name,1,#navbarDropdown,wcag21a wcag253
+/seguimiento,label-content-name-mismatch,serious,Elements must have their visible text as part of their accessible name,1,#navbarDropdown,wcag21a wcag253

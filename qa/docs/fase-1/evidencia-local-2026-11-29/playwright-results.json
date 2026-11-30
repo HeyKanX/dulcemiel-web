@@ -1,0 +1,82 @@
+{
+  "run_id": "phase1-retest",
+  "timestamp_utc": "2026-11-30T02:19:41+00:00",
+  "web_url": "http://frontend:4200",
+  "api_url": "http://backend:5000/api",
+  "cases": [
+    {
+      "case_id": "TC-F-006",
+      "status": "p",
+      "tool": "Playwright Chromium",
+      "detail": "Con stock cero el catálogo muestra 0 und. y deshabilita Agregar.",
+      "evidence_files": [
+        "TC-F-006-stock-cero.png",
+        "TC-F-006.png"
+      ]
+    },
+    {
+      "case_id": "TC-F-011",
+      "status": "p",
+      "tool": "Playwright Chromium",
+      "detail": "Se modificó cantidad 1→2→3, se verificaron S/ 25.00 y S/ 37.50, y el producto se quitó del carrito.",
+      "evidence_files": [
+        "TC-F-011-carrito-editado.png",
+        "TC-F-011.png"
+      ]
+    },
+    {
+      "case_id": "TC-NF-ACC-004",
+      "status": "p",
+      "tool": "Playwright Chromium",
+      "detail": "Controles/imágenes sin nombre accesible: 0.",
+      "evidence_files": [
+        "TC-NF-ACC-004.png"
+      ]
+    },
+    {
+      "case_id": "TC-NF-ACC-005",
+      "status": "p",
+      "tool": "Playwright Chromium",
+      "detail": "El stock 5 und. y la alerta Stock bajo aparecen como texto visible.",
+      "evidence_files": [
+        "TC-NF-ACC-005.png"
+      ]
+    },
+    {
+      "case_id": "TC-NF-ACC-008",
+      "status": "p",
+      "tool": "Playwright Chromium",
+      "detail": "Regiones de anuncio después del cambio de cantidad: 2.",
+      "evidence_files": [
+        "TC-NF-ACC-008.png"
+      ]
+    },
+    {
+      "case_id": "TC-NF-ACC-009",
+      "status": "p",
+      "tool": "Playwright Chromium",
+      "detail": "Controles sin etiqueta programática: 0/7; el formulario vacío mostró validación.",
+      "evidence_files": [
+        "TC-NF-ACC-009.png"
+      ]
+    },
+    {
+      "case_id": "TC-NF-ACC-012",
+      "status": "p",
+      "tool": "Playwright Chromium",
+      "detail": "Tab/Enter llegó a Gestión de productos, recorrió los seis controles y mostró foco visible; no se guardó ningún cambio.",
+      "evidence_files": [
+        "TC-NF-ACC-012.png"
+      ]
+    },
+    {
+      "case_id": "TC-NF-ACC-013",
+      "status": "p",
+      "tool": "Playwright Chromium",
+      "detail": "Viewport CSS 683px equivalente al reflujo 200%; sin overflow y 6 tarjetas con botones visibles.",
+      "evidence_files": [
+        "TC-NF-ACC-013.png"
+      ]
+    }
+  ]
+}

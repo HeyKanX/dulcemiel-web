@@ -234,16 +234,22 @@ def case_tc_acc_009(ctx: CaseContext) -> None:
     ctx.page.get_by_role("link", name="Proceder al checkout").click()
     ctx.page.get_by_role("heading", name="Checkout").wait_for()
     ctx.page.locator(".list-group-item").wait_for()
-    fields = ctx.page.locator("form.delivery-form input, form.delivery-form textarea").evaluate_all(
-        "els => els.map(e => ({name: e.getAttribute('formcontrolname'), labels: e.labels?.length || 0, "
-        "aria: e.getAttribute('aria-label'), described: e.getAttribute('aria-describedby')}))"
-    )
     ctx.page.get_by_role("button", name="Confirmar pedido").click()
     ctx.page.locator(".alert-danger").wait_for()
+    fields = ctx.page.locator("form.delivery-form input, form.delivery-form textarea").evaluate_all(
+        "els => els.map(e => { const ids = (e.getAttribute('aria-describedby') || '').split(/\\s+/).filter(Boolean); "
+        "return {name: e.getAttribute('formcontrolname'), labels: e.labels?.length || 0, "
+        "aria: e.getAttribute('aria-label'), described: ids, invalid: e.getAttribute('aria-invalid'), "
+        "description: ids.map(id => document.getElementById(id)?.textContent?.trim() || '').filter(Boolean).join(' ')}; })"
+    )
     missing = [f for f in fields if f["labels"] == 0 and not f["aria"]]
     ctx.detail = f"Controles sin etiqueta programática: {len(missing)}/{len(fields)}; el formulario vacío mostró validación."
     assert not missing, f"{len(missing)}/{len(fields)} controles no tienen etiqueta programática."
-    assert all(f["described"] for f in fields), "Hay campos de checkout sin asociación a mensaje de error."
+    assert all(f["described"] and f["description"] for f in fields), "Hay campos sin descripción accesible válida."
+    required = {"contacto_nombre", "contacto_telefono", "direccion_entrega", "distrito"}
+    assert all(f["invalid"] == "true" and "Ingresa" in f["description"] for f in fields if f["name"] in required), (
+        "Los campos obligatorios vacíos no quedaron asociados a su mensaje de validación."
+    )
 
 
 def case_tc_acc_012(ctx: CaseContext) -> None:

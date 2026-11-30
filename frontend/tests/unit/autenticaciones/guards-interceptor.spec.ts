@@ -8,15 +8,16 @@ import { adminGuard } from '../../../src/app/autenticaciones/admin.guard';
 import { JwtInterceptor } from '../../../src/app/autenticaciones/jwt.interceptor';
 
 describe('Guards e interceptor', () => {
-  const auth = jasmine.createSpyObj<AuthService>('AuthService', ['isLoggedIn', 'canAccessAdmin', 'getToken']);
+  const auth = jasmine.createSpyObj<AuthService>('AuthService', ['isLoggedIn', 'canAccessAdmin']);
   const router = jasmine.createSpyObj<Router>('Router', ['navigate']);
   beforeEach(() => {
+    localStorage.removeItem('token');
     TestBed.configureTestingModule({ imports: [HttpClientTestingModule], providers: [
       { provide: AuthService, useValue: auth }, { provide: Router, useValue: router },
       { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true }
     ] });
   });
-  afterEach(() => { auth.isLoggedIn.calls.reset(); auth.canAccessAdmin.calls.reset(); auth.getToken.calls.reset(); router.navigate.calls.reset(); });
+  afterEach(() => { localStorage.removeItem('token'); auth.isLoggedIn.calls.reset(); auth.canAccessAdmin.calls.reset(); router.navigate.calls.reset(); });
 
   it('guard de sesión rechaza usuario anónimo', () => {
     auth.isLoggedIn.and.returnValue(false);
@@ -33,10 +34,10 @@ describe('Guards e interceptor', () => {
   it('interceptor añade el token y no inventa uno si falta', () => {
     const client = TestBed.inject(HttpClient);
     const http = TestBed.inject(HttpTestingController);
-    auth.getToken.and.returnValue('abc');
+    localStorage.setItem('token', 'abc');
     client.get('/uno').subscribe();
     expect(http.expectOne('/uno').request.headers.get('Authorization')).toBe('Bearer abc');
-    auth.getToken.and.returnValue(null);
+    localStorage.removeItem('token');
     client.get('/dos').subscribe();
     expect(http.expectOne('/dos').request.headers.has('Authorization')).toBeFalse();
     http.verify();

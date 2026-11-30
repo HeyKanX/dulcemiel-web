@@ -30,8 +30,8 @@ import { ProductosService } from '../../../peticiones/productos.service';
         <span class="d-block mb-3">Stock disponible: {{ producto.stock }}</span>
 
         <div class="quantity">
-          <label class="form-label">Cantidad</label>
-          <input class="form-control" type="number" min="1" [max]="producto.stock" [(ngModel)]="cantidad">
+          <label class="form-label" for="detalle-cantidad">Cantidad</label>
+          <input id="detalle-cantidad" class="form-control" type="number" min="1" [max]="producto.stock" [(ngModel)]="cantidad">
         </div>
 
         <button class="btn btn-primary btn-lg mt-3" type="button" [disabled]="!isLoggedIn || producto.stock <= 0" (click)="agregar()">

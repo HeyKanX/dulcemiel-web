@@ -1,0 +1,58 @@
+<testsuite name="carrito_pedidos.Compra y permisos del cliente" tests="4" errors="0" failures="1" skipped="3" time="1.212116" timestamp="2026-11-30T02:13:21.759494" hostname="6c1ba14ab711"><testcase classname="carrito_pedidos.Compra y permisos del cliente" name="TC-F-009 / CA09 - agregar producto desde el catálogo" status="skipped" time="0"><skipped /><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC-F-009 @CA09 @HU05 @writes
+  Scenario: TC-F-009 / CA09 - agregar producto desde el catálogo
+    Given que un cliente sintético inicia sesión ... skipped in 0.000s
+    When agrega Miel QA desde el catálogo ... skipped in 0.000s
+    Then el carrito muestra una unidad y total correcto ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="carrito_pedidos.Compra y permisos del cliente" name="TC-F-014 / CA13 - impedir pedido con carrito vacío" status="skipped" time="0"><skipped /><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC-F-014 @CA13 @HU06 @writes
+  Scenario: TC-F-014 / CA13 - impedir pedido con carrito vacío
+    Given que un cliente sintético inicia sesión ... skipped in 0.000s
+    When abre el checkout sin productos ... skipped in 0.000s
+    Then no puede confirmar un pedido ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="carrito_pedidos.Compra y permisos del cliente" name="TC-F-018 / CA17 - cliente no accede al panel administrativo" status="skipped" time="0"><skipped /><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC-F-018 @CA17 @HU08 @writes
+  Scenario: TC-F-018 / CA17 - cliente no accede al panel administrativo
+    Given que un cliente sintético inicia sesión ... skipped in 0.000s
+    When solicita directamente la administración ... skipped in 0.000s
+    Then es redirigido fuera del panel ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="carrito_pedidos.Compra y permisos del cliente" name="TC-NF-INT-002 / CNF-INT-02 - conservar catálogo al recargar sesión activa" status="failed" time="1.212116"><failure type="AssertionError" message="El catálogo no mostró Miel QA tras recargar; url=http://frontend:4200/productos; api_probe={'status': 200, 'product_names': ['Miel multifloral 500g', 'Miel con panal', 'Propoleo natural', 'Polen granulado', 'Pack regalo DulceMiel', 'Miel QA'], 'qa_product_present': True, 'body': None}; resource_urls=['http://frontend:4200/styles.css', 'http://frontend:4200/runtime.js', 'http://frontend:4200/polyfills.js', 'http://frontend:4200/styles.js', 'http://frontend:4200/scripts.js', 'http://frontend:4200/vendor.js', 'http://frontend:4200/main.js', 'http://frontend:4200/default-node_modules_angular_forms_fesm2022_forms_mjs.js', 'http://frontend:4200/common.js', 'http://frontend:4200/src_app_modules_productos_productos_module_ts.js']; error_visible=True; api_events=[]; browser_errors=[{'level': 'SEVERE', 'message': 'http://frontend:4200/src_app_modules_productos_productos_module_ts.js 595:16 &quot;Catalogo QA&quot; &quot;Error&quot; &quot;NG0200: Circular dependency in DI detected for InjectionToken HTTP_INTERCEPTORS. Find more at https://angular.io/errors/NG0200&quot; undefined'}]">
+<![CDATA[
+Failing step: Then el catálogo continúa mostrando Miel QA ... failed in 0.075s
+Location: tests/functional/features/carrito_pedidos.feature:25
+ASSERT FAILED: El catálogo no mostró Miel QA tras recargar; url=http://frontend:4200/productos; api_probe={'status': 200, 'product_names': ['Miel multifloral 500g', 'Miel con panal', 'Propoleo natural', 'Polen granulado', 'Pack regalo DulceMiel', 'Miel QA'], 'qa_product_present': True, 'body': None}; resource_urls=['http://frontend:4200/styles.css', 'http://frontend:4200/runtime.js', 'http://frontend:4200/polyfills.js', 'http://frontend:4200/styles.js', 'http://frontend:4200/scripts.js', 'http://frontend:4200/vendor.js', 'http://frontend:4200/main.js', 'http://frontend:4200/default-node_modules_angular_forms_fesm2022_forms_mjs.js', 'http://frontend:4200/common.js', 'http://frontend:4200/src_app_modules_productos_productos_module_ts.js']; error_visible=True; api_events=[]; browser_errors=[{'level': 'SEVERE', 'message': 'http://frontend:4200/src_app_modules_productos_productos_module_ts.js 595:16 "Catalogo QA" "Error" "NG0200: Circular dependency in DI detected for InjectionToken HTTP_INTERCEPTORS. Find more at https://angular.io/errors/NG0200" undefined'}]]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @TC-NF-INT-002 @CNF-INT-02 @RNF06 @writes
+  Scenario: TC-NF-INT-002 / CNF-INT-02 - conservar catálogo al recargar sesión activa
+    Given que un cliente sintético inicia sesión ... passed in 0.994s
+    When recarga el catálogo con la sesión activa ... passed in 0.143s
+    Then el catálogo continúa mostrando Miel QA ... failed in 0.075s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
