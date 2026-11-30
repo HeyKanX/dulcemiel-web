@@ -140,6 +140,15 @@ pipeline {
             }
         }
 
+        stage('Seguridad API - autorización RNF02') {
+            when { expression { env.QA_ENV_READY == 'true' } }
+            steps {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE', message: 'Fallaron controles de autorización de seguridad; se continuará con las demás suites.') {
+                    sh 'bash qa/jenkins/run-suite.sh Security'
+                }
+            }
+        }
+
         stage('K6 - humo') {
             when { expression { env.QA_ENV_READY == 'true' } }
             steps {

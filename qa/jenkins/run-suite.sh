@@ -2,7 +2,7 @@
 set -euo pipefail
 suite="${1:-}"
 case "$suite" in
-  Newman|Behave|Compatibility|Axe|PendingPlaywright|K6Smoke|K6Baseline|K6Moderate|K6Stress|K6Spike|K6Sustained) ;;
+  Newman|Behave|Compatibility|Axe|PendingPlaywright|Security|K6Smoke|K6Baseline|K6Moderate|K6Stress|K6Spike|K6Sustained) ;;
   *) echo "Suite desconocida: $suite" >&2; exit 2 ;;
 esac
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -73,6 +73,9 @@ PY
   PendingPlaywright)
     out="$artifact_root/pending-playwright"; mkdir -p "$out"
     QA_ARTIFACTS="$out" "$python" ./tests/non-functional/accessibility/pending_playwright_cases.py
+    ;;
+  Security)
+    "$python" ./tests/non-functional/security/api_authorization.py
     ;;
   K6*)
     profile="${suite#K6}"; profile="${profile,,}"

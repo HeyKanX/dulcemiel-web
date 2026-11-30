@@ -417,16 +417,31 @@ def build_summary(repo: Path, run_dir: Path, testlink_summary: Path | None = Non
     pending_playwright_paths = list((run_dir / "pending-playwright").glob("*.xml"))
     pt, pp, pf, ps = junit_counts(pending_playwright_paths)
     suites.append(suite_from_counts(
-        "Casos Fase 1 seleccionados", "Playwright", pt, pp, pf, ps,
+        "Casos funcionales y accesibilidad", "Playwright", pt, pp, pf, ps,
         outcomes.get("pending_playwright", "unknown"),
         [str(path.relative_to(repo)).replace("\\", "/") if path.is_relative_to(repo) else path.name
          for path in pending_playwright_paths],
-        "Ocho casos del registro; el estado se calcula desde JUnit de esta corrida, no desde resultados manuales previos.",
+        "Casos del registro; el estado se calcula desde JUnit de esta corrida, no desde resultados manuales previos.",
     ))
     if not pending_playwright_paths:
         suites[-1] = no_report_suite(
-            "Casos Fase 1 seleccionados", "Playwright", outcomes.get("pending_playwright", "unknown"),
+            "Casos funcionales y accesibilidad", "Playwright", outcomes.get("pending_playwright", "unknown"),
             "pending-playwright/junit.xml",
+        )
+
+    security_paths = list((run_dir / "security").glob("*.xml"))
+    st, sp, sf, ss = junit_counts(security_paths)
+    suites.append(suite_from_counts(
+        "Seguridad API — autorización RNF02", "Python/requests", st, sp, sf, ss,
+        outcomes.get("security", "unknown"),
+        [str(path.relative_to(repo)).replace("\\", "/") if path.is_relative_to(repo) else path.name
+         for path in security_paths],
+        "Seis comprobaciones de autenticación, rol y ausencia de producto denegado sobre SQL QA aislado.",
+    ))
+    if not security_paths:
+        suites[-1] = no_report_suite(
+            "Seguridad API — autorización RNF02", "Python/requests", outcomes.get("security", "unknown"),
+            "security/junit.xml",
         )
 
     suites.append(read_compatibility(run_dir, outcomes.get("compatibility", "unknown")))
