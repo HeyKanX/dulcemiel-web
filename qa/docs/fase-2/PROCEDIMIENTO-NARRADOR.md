@@ -5,7 +5,7 @@
 ## Preparación
 
 1. En Windows, abrir Narrador con **Windows + Ctrl + Enter**. Anotar la versión de Windows/Narrador y la versión de Chrome o Edge.
-2. Abrir el enlace QA. Usar la cuenta cliente QA validada en esta sesión o crear otra por **Registrarse**. Las contraseñas de `docs/AZURE_DEPLOYMENT.md` corresponden a otra base y no autentican en esta pila local. Conservar las credenciales localmente sin incluirlas en actas ni capturas.
+2. Abrir el enlace QA. Usa la cuenta cliente `qa_cliente@example.test` indicada en [`credenciales-manuales.qa.json`](../../infra/credenciales-manuales.qa.json) para estos casos. Las cuentas `qa_admin@example.test` y `qa_empleado@example.test` quedan disponibles para pruebas de rol. Son sintéticas y exclusivas de esta base local aislada; las cuentas y contraseñas de `docs/AZURE_DEPLOYMENT.md` son diferentes. No incluir contraseñas en actas ni capturas.
 3. Para `TC-NF-ACC-011`, agregar un producto QA y confirmar un pedido de prueba con datos sintéticos. Anotar únicamente el número de pedido.
 
 ## `TC-NF-ACC-003` · inicio de sesión

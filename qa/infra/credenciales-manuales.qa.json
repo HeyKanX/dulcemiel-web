@@ -1,0 +1,21 @@
+{
+  "environment": "QA local aislado dmqa-phase2 solamente",
+  "warning": "Cuentas y contraseñas sintéticas, compartidas únicamente para pruebas manuales. No usar en producción ni en Azure.",
+  "accounts": [
+    {
+      "role": "admin",
+      "email": "qa_admin@example.test",
+      "password": "AdminCurso2026!"
+    },
+    {
+      "role": "empleado",
+      "email": "qa_empleado@example.test",
+      "password": "EmpleadoCurso2026!"
+    },
+    {
+      "role": "usuario",
+      "email": "qa_cliente@example.test",
+      "password": "ClienteCurso2026!"
+    }
+  ]
+}
