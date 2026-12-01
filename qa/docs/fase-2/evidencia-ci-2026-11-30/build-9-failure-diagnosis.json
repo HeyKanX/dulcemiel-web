@@ -1,0 +1,16 @@
+{
+  "run_id": 46571988414,
+  "run_url": "https://github.com/LeWallcroft/dulcemiel-calidad/actions/runs/46571988414",
+  "head_sha": "a62a791",
+  "conclusion": "failure",
+  "quality_gate": "failed only because pending Playwright detected that the heading in the order-detail route did not receive focus; all other suites and six k6 profiles passed.",
+  "failed_case": {
+    "case_id": "TC-NF-ACC-015",
+    "observed": "The order-detail page and semantic table loaded, but the main h1 was not the active element after navigating from the order list.",
+    "cause": "App-level focus handling ran on NavigationEnd before the routed view was reliably activated, so the heading focus was missed on some route transitions.",
+    "classification": "Confirmed accessibility behavior gap in route focus management; tracked under DEF-ACC-010.",
+    "correction": "Move focus handling to RouterOutlet activate and focus the rendered main h1 on the next animation frame."
+  },
+  "other_results": "Unit, API, Behave, compatibility, axe, Playwright cases except ACC-015, security API, and all six k6 profiles passed.",
+  "next_validation": "Full CI rerun required after the route-activation focus fix."
+}

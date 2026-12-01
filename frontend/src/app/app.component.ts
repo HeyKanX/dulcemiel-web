@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { ElementRef } from '@angular/core';
-import { filter } from 'rxjs/operators';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { AuthService } from './autenticaciones/auth.service';
 
@@ -14,7 +12,7 @@ import { AuthService } from './autenticaciones/auth.service';
     <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
     <app-navbar *ngIf="!isAdminArea"></app-navbar>
     <main id="main-content" tabindex="-1" [class]="isAdminArea ? 'admin-main' : 'public-main'">
-      <router-outlet></router-outlet>
+      <router-outlet (activate)="focusMainHeading()"></router-outlet>
     </main>
   `,
   styleUrls: ['./app.component.scss']
@@ -22,19 +20,20 @@ import { AuthService } from './autenticaciones/auth.service';
 export class AppComponent implements OnInit {
   title = 'IHC - Sistema de Compras';
 
-  constructor(private authService: AuthService, private router: Router, private host: ElementRef<HTMLElement>) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
   ngOnInit() {
     // Verificar si hay token al cargar la app
     this.authService.verificarToken();
-    this.router.events.pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd)).subscribe(() => {
-      window.setTimeout(() => {
-        const heading = this.host.nativeElement.querySelector<HTMLElement>('#main-content h1');
-        if (heading) {
-          heading.setAttribute('tabindex', '-1');
-          heading.focus({ preventScroll: true });
-        }
-      });
+  }
+
+  focusMainHeading(): void {
+    window.requestAnimationFrame(() => {
+      const heading = document.querySelector<HTMLElement>('#main-content h1');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus();
+      }
     });
   }
 
