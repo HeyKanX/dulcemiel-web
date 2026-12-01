@@ -207,9 +207,13 @@ def case_tc_acc_004(ctx: CaseContext) -> None:
 def case_tc_acc_005(ctx: CaseContext) -> None:
     open_products(ctx.page)
     card = product_card(ctx.page)
-    assert card.get_by_text("5 und.", exact=True).is_visible(), "El stock disponible no se comunica como texto."
-    assert card.get_by_text("Stock bajo", exact=True).is_visible(), "La alerta de stock bajo solo podría percibirse por color."
-    ctx.detail = "El stock 5 und. y la alerta Stock bajo aparecen como texto visible."
+    stock_text = card.locator(".meta span")
+    low_stock_text = card.locator(".stock-alert")
+    expect(stock_text).to_have_text(re.compile(r"^\d+\s+und\.$"))
+    expect(low_stock_text).to_be_visible()
+    expect(low_stock_text).to_have_text("Stock bajo")
+    stock_value = stock_text.inner_text().strip()
+    ctx.detail = f"Disponibilidad comunicada como texto ({stock_value}) y alerta textual Stock bajo; no depende solo del color."
 
 
 def case_tc_acc_008(ctx: CaseContext) -> None:
