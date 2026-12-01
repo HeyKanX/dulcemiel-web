@@ -473,7 +473,33 @@ def case_tc_f_026(ctx: CaseContext) -> None:
 
 def case_tc_acc_015(ctx: CaseContext) -> None:
     register(ctx)
-    login(ctx)
+    ctx.page.goto(f"{WEB}/auth/login", wait_until="domcontentloaded")
+    ctx.page.locator('input[formcontrolname="email"]').fill(ctx.email)
+    ctx.page.locator('input[formcontrolname="password"]').fill("Incorrecta-123!")
+    ctx.page.get_by_role("button", name="Ingresar").click()
+    expect(ctx.page.get_by_role("alert")).to_be_visible()
+    ctx.page.locator('input[formcontrolname="password"]').fill(ctx.password)
+    ctx.page.get_by_role("button", name="Ingresar").click()
+    expect(ctx.page.get_by_role("status")).to_contain_text("Inicio de sesion exitoso")
+    ctx.page.wait_for_url(lambda url: "/productos" in url, timeout=20000)
+    expect(ctx.page.locator("main h1")).to_be_focused()
+    complete_checkout(ctx, keyboard_only=False)
+    ctx.page.get_by_role("link", name="Ir al seguimiento de pedidos").click()
+    ctx.page.wait_for_url(lambda url: "/seguimiento" in url, timeout=20000)
+    detail_link = ctx.page.get_by_role("link", name=re.compile(r"Ver detalle del pedido PED-"))
+    detail_link.wait_for(timeout=15000)
+    focus_via_tab(ctx.page, detail_link)
+    ctx.page.keyboard.press("Enter")
+    ctx.page.wait_for_url(lambda url: "/seguimiento/" in url and url.rstrip("/").split("/")[-1].isdigit(), timeout=20000)
+    expect(ctx.page.locator("main h1")).to_be_focused()
+    expect(ctx.page.get_by_role("table")).to_be_visible()
+    expect(ctx.page.get_by_role("columnheader", name="Producto")).to_be_visible()
+    expect(ctx.page.get_by_role("columnheader", name="Cantidad")).to_be_visible()
+    back = ctx.page.get_by_role("link", name="Volver a mis pedidos")
+    focus_via_tab(ctx.page, back)
+    ctx.page.keyboard.press("Enter")
+    ctx.page.wait_for_url(lambda url: url.rstrip("/").endswith("/seguimiento"), timeout=20000)
+    expect(ctx.page.locator("main h1")).to_be_focused()
     routes = (("Productos", "/productos", "Productos de la colmena"),
               ("Carrito", "/carrito", "Carrito"),
               ("Mis Pedidos", "/seguimiento", "Mis pedidos"))
@@ -483,8 +509,9 @@ def case_tc_acc_015(ctx: CaseContext) -> None:
         ctx.page.keyboard.press("Enter")
         ctx.page.wait_for_url(lambda url, expected=path: expected in url, timeout=20000)
         ctx.page.get_by_role("heading", name=heading, exact=True).wait_for()
+        expect(ctx.page.locator("main h1")).to_be_focused()
         expect(link).to_have_class(re.compile(r"\bactive\b"), timeout=5000)
-    ctx.detail = "Productos, Carrito y Mis Pedidos mantienen navegación, foco y estado activo con teclado."
+    ctx.detail = "Pedido de prueba recorrió lista/detalle/volver por teclado; tablas con encabezados y el título principal recibió foco al cambiar de ruta."
 
 
 CASES = [

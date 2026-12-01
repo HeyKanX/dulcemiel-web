@@ -8,10 +8,11 @@ import { PedidosService } from '../../../peticiones/pedidos.service';
   template: `
     <a class="btn btn-link px-0 mb-3" routerLink="/seguimiento">Volver a mis pedidos</a>
 
-    <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+    <div class="alert alert-danger" role="alert" aria-live="assertive" *ngIf="error">{{ error }}</div>
 
-    <div class="text-center py-5" *ngIf="loading">
+    <div class="text-center py-5" role="status" aria-live="polite" *ngIf="loading">
       <div class="spinner-border text-primary"></div>
+      <span class="visually-hidden">Cargando el detalle del pedido.</span>
     </div>
 
     <section class="panel" *ngIf="!loading && pedido">
@@ -20,16 +21,17 @@ import { PedidosService } from '../../../peticiones/pedidos.service';
           <h1>{{ pedido.numero_pedido }}</h1>
           <p>{{ pedido.fecha_pedido | date:'medium' }}</p>
         </div>
-        <span class="badge text-bg-primary">{{ pedido.estado }}</span>
+        <span class="badge text-bg-primary" aria-label="Estado del pedido">{{ pedido.estado }}</span>
       </div>
 
-      <table class="table align-middle">
+      <table class="table align-middle" aria-describedby="order-details-caption">
+        <caption id="order-details-caption" class="visually-hidden">Productos y cantidades incluidos en este pedido.</caption>
         <thead>
           <tr>
-            <th>Producto</th>
-            <th>Cantidad</th>
-            <th>Precio</th>
-            <th>Subtotal</th>
+            <th scope="col">Producto</th>
+            <th scope="col">Cantidad</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Subtotal</th>
           </tr>
         </thead>
         <tbody>
