@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "project": "Dulce Miel",
   "environment": "Registro histórico de varios entornos QA; último retest en GitHub Actions y Jenkins con Docker Compose aislado",
-  "detected_commit": "Varios commits históricos; último retest 6cc0428c703caf7ecd56b8b8630a01f68158a221",
+  "detected_commit": "f3f132a (GitHub Actions run 46575641635 falló por foco tardío en el h1 del detalle; corrección en curso)",
   "triage_policy": {
     "confirmed": "Reproducible test failure corroborated by the rendered DOM or current template; not a failure inferred from status alone.",
     "severity": {
@@ -118,18 +118,16 @@
     },
     {
       "defect_id": "DEF-ACC-004",
-      "status": "confirmed_open",
+      "status": "verified_closed",
       "severity": "Alta",
-      "title": "Los formularios de registro e inicio de sesión no nombran programáticamente sus campos",
+      "title": "Nombres accesibles ausentes en campos de registro e inicio de sesión (hallazgo histórico corregido)",
       "case_ids": [
-        "TC-NF-ACC-002",
-        "TC-NF-ACC-003"
+        "TC-NF-ACC-002"
       ],
-      "detail": "Axe 4.14.0 encontró 4 campos sin nombre accesible en registro y 2 en inicio de sesión (regla label, impacto axe critical). Se confirma inspeccionando controles del flujo de autenticación. La revisión con lector sigue siendo manual para comprobar el anuncio hablado.",
+      "detail": "El hallazgo histórico de axe sobre nombres programáticos fue corregido y queda cerrado solo para ese alcance. La observación manual posterior de que Narrador no anuncia validación/resultado del acceso se separa en DEF-ACC-012; no se considera resuelta por axe, DOM ni Playwright.",
       "source": "frontend/src/app/modules/auth/register/register.component.ts; frontend/src/app/modules/auth/login/login.component.ts",
       "evidence_cases": [
-        "TC-NF-ACC-002",
-        "TC-NF-ACC-003"
+        "TC-NF-ACC-002"
       ],
       "evidence_files": [
         "qa/artifacts/github-actions-build-8/dulce-miel-quality-8-1/qa/artifacts/build-8-49bb9102/accessibility-axe/axe-results.json"
@@ -143,16 +141,14 @@
       "deduplication_key": "DEF-ACC-004",
       "release_association": "Sin versión liberada y periodo posliberación vinculados; no usar para calcular leakage.",
       "version_evidence_reference": "github-actions-build-8-2026-11-13",
-      "fix_status": "partially_verified_manual_failure",
+      "fix_status": "ci_verified_historical_scope",
       "fix_evidence": "qa/docs/fase-2/evidencia-ci-2026-11-30/github-current-run.json, jenkins-current-run.json, github-quality-summary.json y jenkins-quality-summary.json",
       "verified_commit": "6cc0428c703caf7ecd56b8b8630a01f68158a221",
       "verified_runs": [
         "GitHub Actions 46357235399",
         "Jenkins DulceMiel-QA #11"
       ],
-      "latest_evidence_interpretation": "Retest manual posterior a CI: etiquetas, botón y letras escritas fueron anunciados; Narrador no anunció los estados/mensajes de error ni el resultado de acceso. TC-NF-ACC-003 fallido. DOM/axe no sustituyen la salida hablada.",
-      "manual_retest": "TC-NF-ACC-003 fallido; fecha y versiones Narrador/navegador no informadas; sin grabación adjunta.",
-      "reopened_on": "2026-11-30"
+      "latest_evidence_interpretation": "El campo tiene nombre programático en la implementación vigente. El fallo de anuncio hablado de TC-NF-ACC-003 se rastrea como DEF-ACC-012 y sigue abierto hasta retest Narrador."
     },
     {
       "defect_id": "DEF-ACC-005",
@@ -429,8 +425,8 @@
         "RNF01",
         "CA30"
       ],
-      "detail": "En retest manual, el usuario solo pudo recorrer la barra superior (pedidos, usuario, carrito y logo); no pudo alcanzar el contenido de seguimiento/detalle. Hace falta reproducir con versión de Narrador/navegador registrada para determinar si la causa es orden/gestión de foco, contenido o controles.",
-      "source": "frontend/src/app/modules/seguimiento (diagnóstico de causa raíz pendiente)",
+      "detail": "Observación manual del 2026-11-30: el usuario solo pudo recorrer la barra superior (pedidos, usuario, carrito y logo); no alcanzó contenido de seguimiento/detalle. En el candidato f3f132a se corrigió el foco de vistas enrutadas y Playwright automatizado valida navegación/estructura. Esto no cierra la observación con Narrador: sigue abierto hasta retest hablado y registro de versiones.",
+      "source": "frontend/src/app/app.component.html; frontend/src/app/app.component.ts; frontend/src/app/modules/seguimiento (flujo probado)",
       "evidence_cases": [
         "TC-NF-ACC-011"
       ],
@@ -445,7 +441,41 @@
       "evidence_files": [
         "Observación manual comunicada en la conversación; sin captura/audio adjunto"
       ],
-      "latest_evidence_interpretation": "Fallido: solo barra superior alcanzable con teclado/Narrador según observación del usuario. Reproducción técnica y causa raíz pendientes."
+      "latest_evidence_interpretation": "La automatización alcanzó lista y detalle, pero detectó que el h1 renderizado tras la respuesta API no recibió foco. Defecto abierto; corrección implementada en el árbol de trabajo, aún no verificada por CI ni Narrador.",
+      "fix_status": "fix_in_progress_automated_failure_confirmed",
+      "implementation_commit": "f3f132a",
+      "implementation_evidence": "GitHub Actions run 46575641635, TC-NF-ACC-015 falló al esperar el foco del h1 del detalle: al activar la ruta, el encabezado todavía no existe porque la vista espera la respuesta API. Diagnóstico y captura en qa/docs/fase-2/evidencia-ci-2026-11-30/build-10-TC-NF-ACC-015-failure.json. Corregido en el árbol de trabajo con observador del h1; requiere nuevo CI y retest manual Narrador."
+    },
+    {
+      "defect_id": "DEF-ACC-012",
+      "status": "confirmed_open",
+      "severity": "Alta",
+      "title": "Narrador no anuncia los mensajes de validación ni el resultado del inicio de sesión",
+      "case_ids": [
+        "TC-NF-ACC-003"
+      ],
+      "requirement_ids": [
+        "RNF01"
+      ],
+      "detail": "Observación comunicada por el usuario: botones, etiquetas y letras introducidas fueron reconocidos, pero los mensajes de error de ingreso y la confirmación/resultado de acceso no fueron anunciados por Narrador. La fecha exacta de la observación, versiones de navegador/Narrador y grabación no fueron proporcionadas; la observación se registró el 2026-11-30.",
+      "source": "frontend/src/app/modules/auth/login/login.component.ts (mensajes de validación/resultado); causa raíz de salida hablada requiere retest",
+      "evidence_cases": [
+        "TC-NF-ACC-003"
+      ],
+      "first_observed_run": "manual-narrator-2026-11-30",
+      "module": "accesibilidad / inicio de sesión",
+      "recorded_on": "2026-11-30",
+      "first_observed_on": null,
+      "deduplication_key": "DEF-ACC-012",
+      "release_association": "Sin versión liberada ni ventana posliberación; no usar para leakage.",
+      "last_reproduced_run": "manual-narrator-2026-11-30",
+      "evidence_files": [
+        "Observación manual comunicada en la conversación; sin captura/audio adjunto"
+      ],
+      "fix_status": "implementation_added_manual_retest_pending",
+      "implementation_commit": "e296951",
+      "implementation_evidence": "e296951 añadió regiones role=alert/status y asociación aria-describedby. La observación hablada original no se revirtió. La corrida automática 46575641635 valida el DOM de login antes de fallar después, al cambiar la ruta al detalle de pedido; se requiere nuevo retest real con Narrador.",
+      "latest_evidence_interpretation": "Abierto hasta retest hablado. La automatización verifica roles y DOM, pero no escucha la salida Narrador."
     }
   ],
   "date_policy": "recorded_on es la fecha del registro estructurado; first_observed_on queda null cuando no consta en la evidencia original. No sustituir una fecha desconocida por la fecha de registro.",

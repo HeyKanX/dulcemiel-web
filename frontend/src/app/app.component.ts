@@ -28,12 +28,27 @@ export class AppComponent implements OnInit {
   }
 
   focusMainHeading(): void {
+    const main = document.getElementById('main-content');
+    if (!main) return;
+
+    const focusHeading = (): boolean => {
+      const heading = main.querySelector<HTMLElement>('h1');
+      if (!heading) return false;
+
+      heading.setAttribute('tabindex', '-1');
+      heading.focus();
+      return true;
+    };
+
     window.requestAnimationFrame(() => {
-      const heading = document.querySelector<HTMLElement>('#main-content h1');
-      if (heading) {
-        heading.setAttribute('tabindex', '-1');
-        heading.focus();
-      }
+      if (focusHeading()) return;
+
+      // Some routed views (such as order detail) render their heading only
+      // after an API request completes. Wait for that content before moving focus.
+      const observer = new MutationObserver(() => {
+        if (focusHeading()) observer.disconnect();
+      });
+      observer.observe(main, { childList: true, subtree: true });
     });
   }
 

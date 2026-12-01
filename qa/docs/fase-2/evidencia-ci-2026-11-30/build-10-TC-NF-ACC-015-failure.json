@@ -1,0 +1,14 @@
+{
+  "provider": "GitHub Actions",
+  "run_id": "46575641635",
+  "build": "10",
+  "commit": "f3f132aa048558ed1173153b72f0b7f171a250bb",
+  "run_url": "https://github.com/LeWallcroft/dulcemiel-calidad/actions/runs/46575641635",
+  "quality_gate": "failure",
+  "case_id": "TC-NF-ACC-015",
+  "status": "failed",
+  "failure": "El h1 de detalle de pedido apareció tras la respuesta API y no recibió foco. El evento activate del router outlet intentaba enfocar antes de que el encabezado existiera.",
+  "evidence": "github-build-10-TC-NF-ACC-015.png",
+  "other_automation": "Suites backend, frontend unitario/build, Newman, Behave, compatibilidad, axe, seguridad y seis perfiles K6 aprobaron; Quality Gate rechazado únicamente por este caso Playwright.",
+  "correction_in_worktree": "app.component.ts espera el h1 mediante MutationObserver cuando la vista aún carga datos; requiere nuevo CI."
+}

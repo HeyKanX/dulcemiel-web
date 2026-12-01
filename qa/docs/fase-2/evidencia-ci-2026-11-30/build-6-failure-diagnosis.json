@@ -1,0 +1,20 @@
+{
+  "run_id": 46530159991,
+  "run_url": "https://github.com/LeWallcroft/dulcemiel-calidad/actions/runs/46530159991",
+  "head_sha": "d2d267ef787ede6b5526f5bc08307c9afb3d6a76",
+  "conclusion": "failure",
+  "quality_gate": "failed only because pending Playwright failed; Newman and all other suites passed.",
+  "failed_case": {
+    "case_id": "TC-NF-ACC-005",
+    "observed": "Assertion expected the literal text '5 und.'; the catalog screenshot showed '4 und.' and the visible text 'Stock bajo'.",
+    "cause": "The preceding checkout case creates an order that reduces the seeded Miel QA stock. TC-NF-ACC-005 depended on residual test data and encoded an exact quantity absent from its requirement.",
+    "classification": "Test expectation/data coupling, not a confirmed product defect. The rendered state passed the requirement: quantity and low-stock state were both visible as text.",
+    "correction": "Assert numeric availability text matching N und. and the visible textual Stock bajo marker, independent of order-created stock depletion."
+  },
+  "next_validation": {
+    "run_id": 46563689873,
+    "conclusion": "success",
+    "quality_gate": "success",
+    "case_result": "TC-NF-ACC-005 passed with observed text '4 und.' and 'Stock bajo'."
+  }
+}
