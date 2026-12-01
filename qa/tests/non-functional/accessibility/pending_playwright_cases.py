@@ -403,9 +403,10 @@ def case_tc_acc_007(ctx: CaseContext) -> None:
     ctx.detail = "Agregar, abrir carrito, cambiar cantidad y eliminar se completaron con teclado."
 
 
-def complete_checkout(ctx: CaseContext, keyboard_only: bool) -> Locator:
-    register(ctx)
-    login(ctx)
+def complete_checkout(ctx: CaseContext, keyboard_only: bool, already_authenticated: bool = False) -> Locator:
+    if not already_authenticated:
+        register(ctx)
+        login(ctx)
     open_products(ctx.page)
     if keyboard_only:
         focus_via_tab(ctx.page, product_card(ctx.page).get_by_role("button", name="Agregar"))
@@ -483,7 +484,7 @@ def case_tc_acc_015(ctx: CaseContext) -> None:
     expect(ctx.page.get_by_role("status")).to_contain_text("Inicio de sesion exitoso")
     ctx.page.wait_for_url(lambda url: "/productos" in url, timeout=20000)
     expect(ctx.page.locator("main h1")).to_be_focused()
-    complete_checkout(ctx, keyboard_only=False)
+    complete_checkout(ctx, keyboard_only=False, already_authenticated=True)
     ctx.page.get_by_role("link", name="Ir al seguimiento de pedidos").click()
     ctx.page.wait_for_url(lambda url: "/seguimiento" in url, timeout=20000)
     detail_link = ctx.page.get_by_role("link", name=re.compile(r"Ver detalle del pedido PED-"))

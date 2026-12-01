@@ -1,0 +1,22 @@
+{
+  "run_id": 46568017366,
+  "run_url": "https://github.com/LeWallcroft/dulcemiel-calidad/actions/runs/46568017366",
+  "head_sha": "e296951",
+  "conclusion": "failure",
+  "quality_gate": "failed only because pending Playwright failed; every other suite and all six k6 profiles passed.",
+  "failed_case": {
+    "case_id": "TC-NF-ACC-015",
+    "observed": "HTTP 400 while preparing the synthetic account for the accessibility route test.",
+    "cause": "The case registered and authenticated its account to test login feedback, then called complete_checkout(), which registered the same account a second time.",
+    "classification": "Test fixture orchestration error; registration had succeeded and no product defect was identified.",
+    "correction": "complete_checkout() now accepts already_authenticated=true so the route/detail test reuses the authenticated synthetic session instead of creating a duplicate account."
+  },
+  "prior_result": {
+    "run_id": 46563689873,
+    "conclusion": "success",
+    "quality_gate": "success",
+    "case_id": "TC-NF-ACC-005",
+    "result": "passed; numeric stock and textual low-stock marker verified without assuming a fixed residual quantity."
+  },
+  "next_validation": "Run full CI after the helper correction; do not count this run as a green candidate."
+}
